@@ -1,0 +1,6 @@
+{
+  "name": "Aetherium",
+  "description": "An interactive mystical sanctum featuring an animated celestial canvas, grimoire spellbook, three-card arcane oracle, elemental alchemy mixer, and procedural Web Audio chimes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

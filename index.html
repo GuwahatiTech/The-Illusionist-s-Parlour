@@ -1,0 +1,3661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Illusionist's Parlour — Interactive Magic & Mind Reading</title>
+    <meta
+      name="description"
+      content="Step onto the velvet stage for four real, working magic tricks and mind-reading illusions: an algebraic envelope reveal, vanishing playing cards, golden cup sleight-of-hand, and the mystic symbol reader."
+    />
+    <meta property="og:title" content="The Illusionist's Parlour — Interactive Magic & Mind Reading" />
+    <meta
+      property="og:description"
+      content="Step onto the velvet stage for four real, working magic tricks and mind-reading illusions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <!-- Google Fonts: Playfair Display (theatrical headings) & Inter (clean UI text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         1. VELVET STAGE DESIGN TOKENS & RESET
+         ===================================================================== */
+      :root {
+        --bg-charcoal: #0a0a0c;
+        --bg-stage: #121014;
+        --crimson: #5e0b15;
+        --crimson-deep: #34050b;
+        --crimson-bright: #8a1624;
+        --crimson-glow: rgba(138, 22, 36, 0.36);
+
+        --gold: #d4af37;
+        --gold-bright: #f2d982;
+        --gold-dim: #9e7e20;
+        --gold-soft: rgba(212, 175, 55, 0.24);
+        --gold-hairline: rgba(212, 175, 55, 0.3);
+
+        --ivory: #f5f1e6;
+        --ivory-muted: #d2cab9;
+        --text-dim: #a99f8f;
+
+        --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-flip: cubic-bezier(0.22, 1, 0.36, 1);
+
+        --spot-x: 50%;
+        --spot-y: 26%;
+
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--bg-charcoal);
+        color: var(--ivory);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      body {
+        position: relative;
+        min-height: 100vh;
+        background:
+          linear-gradient(90deg, rgba(52, 5, 11, 0.65) 0%, transparent 18%, transparent 82%, rgba(52, 5, 11, 0.65) 100%),
+          radial-gradient(ellipse 90% 50% at 50% 0%, rgba(94, 11, 21, 0.42) 0%, transparent 68%),
+          linear-gradient(180deg, #0c090b 0%, #0a0a0c 52%, #0e0709 100%);
+        color: var(--ivory);
+        line-height: 1.6;
+        overflow-x: clip;
+      }
+
+      /* Mouse-following subtle stage spotlight (compositor-friendly fixed overlay) */
+      .stage-spotlight {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          640px circle at var(--spot-x) var(--spot-y),
+          rgba(212, 175, 55, 0.085) 0%,
+          rgba(94, 11, 21, 0.08) 34%,
+          transparent 68%
+        );
+        transition: opacity 300ms ease;
+      }
+
+      /* Golden spark burst overlay canvas (only runs during reveals) */
+      #spark-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 60;
+        pointer-events: none;
+        display: block;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        text-wrap: balance;
+      }
+
+      button {
+        font-family: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: 3px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* =====================================================================
+         2. TOP BAR & STAGE HEADER
+         ===================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: 0 clamp(1rem, 4vw, 2.75rem);
+        background: rgba(10, 10, 12, 0.88);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      .brand-mark {
+        font-family: var(--font-display);
+        font-size: clamp(1.02rem, 2.2vw, 1.32rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .audio-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 40px;
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.34);
+        background: rgba(24, 14, 18, 0.72);
+        color: var(--ivory);
+        font-size: 0.84rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          border-color 180ms var(--ease-out),
+          color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out);
+      }
+
+      .audio-toggle:hover {
+        border-color: var(--gold-bright);
+        background: rgba(94, 11, 21, 0.42);
+      }
+
+      .audio-toggle[aria-pressed='true'] {
+        border-color: var(--gold-bright);
+        color: var(--gold-bright);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+      }
+
+      .audio-toggle svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      /* =====================================================================
+         3. MAIN CONTAINER, HERO & PLAYBILL TAB NAVIGATION
+         ===================================================================== */
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1rem, 3.5vw, 2rem) 4rem;
+      }
+
+      .parlour-hero {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
+      }
+
+      .hero-kicker {
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: var(--gold);
+        margin-bottom: 0.65rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 5.2vw, 3.65rem);
+        line-height: 1.12;
+        color: var(--ivory);
+        margin-bottom: 0.85rem;
+      }
+
+      .hero-title em {
+        color: var(--gold-bright);
+        font-style: italic;
+        font-weight: 500;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+        color: var(--ivory-muted);
+        line-height: 1.62;
+        max-width: 58ch;
+        margin: 0 auto;
+      }
+
+      /* Sleek 4-Trick Stage Tab Menu */
+      .stage-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+        padding: 0.45rem;
+        margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+        border-radius: var(--radius-md);
+        background: rgba(20, 13, 16, 0.88);
+        border: 1px solid rgba(212, 175, 55, 0.24);
+      }
+
+      @media (min-width: 760px) {
+        .stage-tabs {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .stage-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        padding: 0.65rem 0.9rem;
+        border-radius: 11px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ivory-muted);
+        white-space: nowrap;
+        border: 1px solid transparent;
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .stage-tab:hover {
+        color: var(--ivory);
+        background: rgba(94, 11, 21, 0.24);
+      }
+
+      .stage-tab[aria-selected='true'] {
+        color: var(--gold-bright);
+        border-color: rgba(212, 175, 55, 0.52);
+        background: linear-gradient(155deg, rgba(94, 11, 21, 0.72), rgba(38, 6, 12, 0.86));
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      .stage-tab-num {
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        color: var(--gold);
+        opacity: 0.82;
+      }
+
+      /* Velvet Stage Panel */
+      .trick-panel {
+        border-radius: var(--radius-lg);
+        background:
+          radial-gradient(ellipse 80% 45% at 50% 0%, rgba(94, 11, 21, 0.32), transparent 65%),
+          linear-gradient(180deg, rgba(22, 16, 19, 0.95) 0%, rgba(12, 10, 13, 0.98) 100%);
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(1.1rem, 3.5vw, 2.5rem);
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.52),
+          inset 0 1px 0 rgba(242, 217, 130, 0.14);
+      }
+
+      .trick-panel[hidden] {
+        display: none;
+      }
+
+      .panel-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 2rem;
+      }
+
+      .panel-kicker {
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+        margin-bottom: 0.45rem;
+      }
+
+      .panel-title {
+        font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+        color: var(--ivory);
+        margin-bottom: 0.65rem;
+      }
+
+      .panel-intro {
+        font-size: 0.96rem;
+        color: var(--ivory-muted);
+        line-height: 1.62;
+      }
+
+      /* Reusable buttons */
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        padding: 0.75rem 1.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(242, 217, 130, 0.78);
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.92), rgba(158, 126, 32, 0.95));
+        color: #160c05;
+        font-weight: 600;
+        font-size: 0.92rem;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+        transition:
+          transform 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out),
+          filter 180ms var(--ease-out);
+      }
+
+      .btn-gold:hover:not(:disabled) {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        box-shadow: 0 12px 30px rgba(212, 175, 55, 0.34);
+      }
+
+      .btn-gold:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .btn-velvet {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding: 0.65rem 1.35rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.34);
+        background: rgba(94, 11, 21, 0.34);
+        color: var(--ivory);
+        font-size: 0.88rem;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .btn-velvet:hover:not(:disabled) {
+        border-color: var(--gold-bright);
+        background: rgba(94, 11, 21, 0.62);
+        color: var(--gold-bright);
+      }
+
+      .btn-velvet:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+      }
+
+      /* Optional "How It Works?" Spoiler Area */
+      .spoiler-zone {
+        margin-top: 2.25rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .spoiler-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 40px;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(210, 202, 185, 0.24);
+        color: var(--text-dim);
+        font-size: 0.84rem;
+        font-weight: 500;
+        transition:
+          color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .spoiler-toggle:hover,
+      .spoiler-toggle[aria-expanded='true'] {
+        color: var(--gold-bright);
+        border-color: rgba(212, 175, 55, 0.5);
+      }
+
+      .spoiler-box {
+        width: 100%;
+        max-width: 680px;
+        padding: 1.2rem 1.4rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        background: rgba(12, 8, 10, 0.78);
+        color: var(--ivory-muted);
+        font-size: 0.92rem;
+        line-height: 1.65;
+        text-align: left;
+      }
+
+      .spoiler-box strong {
+        color: var(--gold-bright);
+      }
+
+      /* =====================================================================
+         4. TRICK 1 — THE MIND-READING NUMBER TRICK (ENVELOPE)
+         ===================================================================== */
+      .mind-stage {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .step-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .step-node {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        color: var(--text-dim);
+        background: rgba(10, 10, 12, 0.7);
+        transition:
+          border-color 220ms var(--ease-out),
+          background-color 220ms var(--ease-out),
+          color 220ms var(--ease-out);
+      }
+
+      .step-node.active {
+        border-color: var(--gold-bright);
+        color: #180d05;
+        background: var(--gold);
+        box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+      }
+
+      .step-node.done {
+        border-color: rgba(212, 175, 55, 0.55);
+        color: var(--gold-bright);
+        background: rgba(94, 11, 21, 0.6);
+      }
+
+      .prompt-card {
+        width: 100%;
+        min-height: 158px;
+        padding: 1.75rem 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(212, 175, 55, 0.26);
+        background: rgba(10, 10, 12, 0.68);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.6rem;
+      }
+
+      .prompt-step-label {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+      }
+
+      .prompt-instruction {
+        font-family: var(--font-display);
+        font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+        line-height: 1.3;
+        color: var(--ivory);
+      }
+
+      .prompt-hint {
+        font-size: 0.92rem;
+        color: var(--ivory-muted);
+      }
+
+      /* Sealed Crimson & Gold Envelope */
+      .envelope-wrap {
+        width: 100%;
+        max-width: 340px;
+        height: 236px;
+        margin: 1.5rem auto 0;
+        position: relative;
+        perspective: 900px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .envelope-body {
+        position: relative;
+        width: 100%;
+        height: 176px;
+        border-radius: 0 0 12px 12px;
+        background: linear-gradient(160deg, #6d0e1a 0%, #44070f 100%);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, 0.52);
+        transition: box-shadow 360ms var(--ease-out);
+      }
+
+      .envelope-wrap.thinking .envelope-body {
+        box-shadow:
+          0 22px 46px rgba(0, 0, 0, 0.52),
+          0 0 38px rgba(212, 175, 55, 0.34);
+      }
+
+      .envelope-wrap.revealed .envelope-body {
+        box-shadow:
+          0 22px 46px rgba(0, 0, 0, 0.55),
+          0 0 54px rgba(212, 175, 55, 0.42);
+      }
+
+      .envelope-letter {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        height: 148px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fbf7ee 0%, #ece3ce 100%);
+        color: #1f1410;
+        border: 1px solid rgba(212, 175, 55, 0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        transform: translateY(0);
+        transition: transform 680ms var(--ease-flip);
+        z-index: 2;
+      }
+
+      .envelope-wrap.revealed .envelope-letter {
+        transform: translateY(-92px);
+      }
+
+      .letter-kicker {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: #6f1520;
+        margin-bottom: 0.25rem;
+      }
+
+      .letter-number {
+        font-family: var(--font-display);
+        font-size: 3.1rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #180c09;
+      }
+
+      .letter-caption {
+        font-size: 0.78rem;
+        color: #5a463a;
+        margin-top: 0.35rem;
+      }
+
+      /* Envelope front pocket triangles */
+      .envelope-front {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        border-radius: 0 0 11px 11px;
+        background:
+          linear-gradient(29deg, #520912 49.5%, transparent 50%) left / 50.5% 100% no-repeat,
+          linear-gradient(-29deg, #520912 49.5%, transparent 50%) right / 50.5% 100% no-repeat,
+          linear-gradient(0deg, #640c17 0%, #4b0811 100%) bottom / 100% 56% no-repeat;
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: -1px;
+        right: -1px;
+        height: 102px;
+        z-index: 4;
+        transform-origin: top center;
+        transform: rotateX(0deg);
+        transition: transform 620ms var(--ease-flip);
+        pointer-events: none;
+      }
+
+      .envelope-flap::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #7c1320 0%, #520912 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        border-top: 1px solid rgba(212, 175, 55, 0.7);
+      }
+
+      .envelope-seal {
+        position: absolute;
+        top: 76px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #f5df8c, #b98d1f);
+        border: 2px solid #fff2c2;
+        color: #2b130a;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1rem;
+        z-index: 5;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        transition:
+          opacity 320ms ease,
+          transform 320ms ease;
+      }
+
+      .envelope-wrap.revealed .envelope-flap {
+        transform: rotateX(176deg);
+        z-index: 1;
+      }
+
+      .envelope-wrap.revealed .envelope-seal {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+      }
+
+      .mind-countdown {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.08rem;
+        color: var(--gold-bright);
+        min-height: 1.5em;
+        text-align: center;
+      }
+
+      /* =====================================================================
+         5. TRICK 2 — THE VANISHING CARD TRICK
+         ===================================================================== */
+      .cards-status {
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        color: var(--gold-bright);
+        margin-bottom: 1.5rem;
+        min-height: 1.6em;
+      }
+
+      .cards-stage {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.75rem, 2vw, 1.25rem);
+        min-height: 224px;
+        padding: 0.75rem 0;
+        perspective: 1200px;
+      }
+
+      .playing-card {
+        width: clamp(102px, 14.5vw, 136px);
+        aspect-ratio: 5 / 7;
+        position: relative;
+        transform-style: preserve-3d;
+        transition:
+          transform 640ms var(--ease-flip),
+          opacity 380ms var(--ease-out);
+      }
+
+      .playing-card.face-down {
+        transform: rotateY(180deg);
+      }
+
+      .playing-card.shuffling {
+        transform: rotateY(180deg) scale(0.86) translateY(-10px);
+        opacity: 0.65;
+      }
+
+      .playing-card:hover:not(.face-down):not(.shuffling) {
+        transform: translateY(-6px);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        border-radius: 11px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+      }
+
+      .card-front {
+        background: linear-gradient(165deg, #fcf9f2 0%, #ede6d6 100%);
+        border: 1px solid rgba(212, 175, 55, 0.75);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.44);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.55rem 0.6rem;
+        color: #161414;
+      }
+
+      .card-front.red {
+        color: #8f1422;
+      }
+
+      .card-corner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: fit-content;
+        line-height: 1;
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      .card-corner.bottom {
+        align-self: flex-end;
+        transform: rotate(180deg);
+      }
+
+      .card-rank {
+        font-size: clamp(1rem, 1.8vw, 1.24rem);
+      }
+
+      .card-suit-sm {
+        font-size: 0.92rem;
+        margin-top: 2px;
+      }
+
+      .card-center {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        font-size: clamp(2.2rem, 3.8vw, 3rem);
+        line-height: 1;
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+        background:
+          repeating-linear-gradient(
+            45deg,
+            rgba(212, 175, 55, 0.16) 0px,
+            rgba(212, 175, 55, 0.16) 2px,
+            transparent 2px,
+            transparent 10px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            rgba(212, 175, 55, 0.16) 0px,
+            rgba(212, 175, 55, 0.16) 2px,
+            transparent 2px,
+            transparent 10px
+          ),
+          linear-gradient(155deg, #6a0d19 0%, #3d060e 100%);
+        border: 3px solid #f5f1e6;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+        display: grid;
+        place-items: center;
+      }
+
+      .card-back::after {
+        content: '✦';
+        font-size: 1.8rem;
+        color: var(--gold-bright);
+      }
+
+      /* =====================================================================
+         6. TRICK 3 — THE GOLDEN CUP & COIN SHUFFLE
+         ===================================================================== */
+      .cups-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem 1.75rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .speed-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.3rem;
+        border-radius: 999px;
+        background: rgba(10, 10, 12, 0.72);
+        border: 1px solid rgba(212, 175, 55, 0.26);
+      }
+
+      .speed-btn {
+        min-height: 36px;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--ivory-muted);
+        white-space: nowrap;
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .speed-btn[aria-pressed='true'] {
+        background: var(--gold);
+        color: #160c05;
+        font-weight: 600;
+      }
+
+      .cups-score {
+        font-size: 0.88rem;
+        color: var(--ivory-muted);
+      }
+
+      .cups-score strong {
+        color: var(--gold-bright);
+      }
+
+      .cups-message {
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        color: var(--gold-bright);
+        min-height: 1.6em;
+        margin-bottom: 1rem;
+      }
+
+      .cups-table {
+        position: relative;
+        max-width: 680px;
+        height: 256px;
+        margin: 0 auto;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        background:
+          radial-gradient(ellipse 75% 48% at 50% 82%, rgba(212, 175, 55, 0.14), transparent 72%),
+          linear-gradient(180deg, rgba(16, 10, 12, 0.6) 0%, rgba(72, 10, 18, 0.72) 100%);
+        overflow: hidden;
+      }
+
+      .table-horizon {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 34px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.52), transparent);
+      }
+
+      .coin-token {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        width: 48px;
+        height: 20px;
+        margin-left: -24px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 32%, #fff3b8 0%, #e5be49 48%, #9f7918 100%);
+        border: 1px solid #fff6cf;
+        box-shadow:
+          0 0 22px rgba(242, 217, 130, 0.72),
+          0 6px 12px rgba(0, 0, 0, 0.5);
+        transition:
+          transform 260ms ease,
+          opacity 180ms ease;
+        z-index: 1;
+      }
+
+      .cup-slot {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        width: clamp(92px, 21vw, 136px);
+        height: 158px;
+        margin-left: calc(clamp(92px, 21vw, 136px) / -2);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        transition: transform 420ms cubic-bezier(0.35, 0.05, 0.25, 1);
+      }
+
+      .cup-slot:disabled {
+        cursor: default;
+      }
+
+      .cup-body {
+        width: 100%;
+        height: 132px;
+        display: grid;
+        place-items: center;
+        transition: transform 340ms var(--ease-out);
+      }
+
+      .cup-slot.lifted .cup-body {
+        transform: translateY(-64px);
+      }
+
+      .cup-slot:hover:not(:disabled):not(.lifted) .cup-body {
+        transform: translateY(-8px);
+      }
+
+      .cup-body svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
+      }
+
+      .cup-slot-label {
+        position: absolute;
+        bottom: -24px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ivory-muted);
+      }
+
+      /* =====================================================================
+         7. TRICK 4 — THE MYSTIC SYMBOL READER (9-MULTIPLE GRID)
+         ===================================================================== */
+      .symbol-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: start;
+      }
+
+      @media (min-width: 900px) {
+        .symbol-layout {
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+          gap: 2rem;
+        }
+      }
+
+      .symbol-grid-wrap {
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        background: rgba(10, 10, 12, 0.72);
+        padding: 0.9rem;
+        max-height: 520px;
+        overflow-y: auto;
+      }
+
+      @media (min-width: 900px) {
+        .symbol-grid-wrap {
+          max-height: none;
+          overflow-y: visible;
+        }
+      }
+
+      .symbol-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.35rem;
+      }
+
+      @media (min-width: 560px) {
+        .symbol-grid {
+          grid-template-columns: repeat(9, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .symbol-grid {
+          grid-template-columns: repeat(11, minmax(0, 1fr));
+        }
+      }
+
+      .symbol-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        padding: 0.42rem 0.15rem;
+        border-radius: 7px;
+        background: rgba(25, 18, 21, 0.65);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        color: var(--ivory);
+        transition:
+          border-color 180ms ease,
+          background-color 180ms ease;
+      }
+
+      .symbol-cell.spoiler-highlight {
+        border-color: var(--gold-bright);
+        background: rgba(138, 22, 36, 0.72);
+        box-shadow: inset 0 0 0 1px rgba(242, 217, 130, 0.45);
+      }
+
+      .symbol-num {
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        line-height: 1;
+      }
+
+      .symbol-glyph {
+        font-size: 1.05rem;
+        color: var(--gold-bright);
+        line-height: 1.1;
+      }
+
+      .crystal-panel {
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(212, 175, 55, 0.26);
+        background: rgba(12, 9, 12, 0.78);
+        padding: 1.75rem 1.4rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.25rem;
+      }
+
+      .crystal-steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: 0.9rem;
+        color: var(--ivory-muted);
+        text-align: left;
+        width: 100%;
+      }
+
+      .crystal-steps li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: baseline;
+      }
+
+      .crystal-step-num {
+        color: var(--gold);
+        font-family: var(--font-display);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Crystal Ball Orb */
+      .crystal-orb {
+        width: 168px;
+        height: 168px;
+        border-radius: 50%;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255, 246, 217, 0.34) 0%, rgba(138, 22, 36, 0.38) 38%, rgba(26, 8, 18, 0.96) 78%);
+        border: 1px solid rgba(212, 175, 55, 0.52);
+        box-shadow:
+          0 0 34px rgba(138, 22, 36, 0.35),
+          inset 0 0 28px rgba(212, 175, 55, 0.16);
+        transition:
+          box-shadow 420ms var(--ease-out),
+          transform 420ms var(--ease-out);
+      }
+
+      .crystal-orb.reading {
+        animation: orb-pulse 0.75s ease-in-out infinite alternate;
+      }
+
+      @keyframes orb-pulse {
+        from {
+          transform: scale(0.98);
+          box-shadow:
+            0 0 28px rgba(212, 175, 55, 0.25),
+            inset 0 0 24px rgba(212, 175, 55, 0.24);
+        }
+        to {
+          transform: scale(1.04);
+          box-shadow:
+            0 0 54px rgba(242, 217, 130, 0.48),
+            inset 0 0 42px rgba(242, 217, 130, 0.36);
+        }
+      }
+
+      .crystal-orb.revealed {
+        box-shadow:
+          0 0 56px rgba(212, 175, 55, 0.45),
+          inset 0 0 38px rgba(242, 217, 130, 0.32);
+      }
+
+      .crystal-symbol {
+        font-size: 4.1rem;
+        color: var(--gold-bright);
+        line-height: 1;
+        transition:
+          opacity 360ms ease,
+          transform 360ms var(--ease-out);
+      }
+
+      .crystal-symbol.placeholder {
+        font-size: 2.8rem;
+        opacity: 0.45;
+      }
+
+      .crystal-pedestal {
+        width: 112px;
+        height: 18px;
+        margin-top: -1.1rem;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #b89128 0%, #5c430e 100%);
+        border: 1px solid rgba(242, 217, 130, 0.65);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+      }
+
+      .crystal-label {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        color: var(--gold-bright);
+        min-height: 1.5em;
+      }
+
+      /* =====================================================================
+         8. THE GRAND VAULT — 30 MORE MAGIC TRICKS
+         ===================================================================== */
+      .vault-section {
+        margin-top: clamp(3rem, 6vw, 4.5rem);
+        padding-top: clamp(2.5rem, 5vw, 3.5rem);
+        border-top: 1px solid rgba(212, 175, 55, 0.22);
+      }
+
+      .vault-header {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 2rem;
+      }
+
+      .vault-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .vault-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem 1.25rem;
+      }
+
+      .vault-search-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 220px;
+        max-width: 380px;
+      }
+
+      .vault-search-icon {
+        position: absolute;
+        left: 0.9rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: var(--gold);
+        pointer-events: none;
+      }
+
+      .vault-search {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.6rem 1rem 0.6rem 2.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        background: rgba(14, 11, 13, 0.86);
+        color: var(--ivory);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        transition:
+          border-color 180ms var(--ease-out),
+          box-shadow 180ms var(--ease-out);
+      }
+
+      .vault-search::placeholder {
+        color: var(--text-dim);
+      }
+
+      .vault-search:focus-visible {
+        outline: none;
+        border-color: var(--gold-bright);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+      }
+
+      .vault-meta-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .vault-count {
+        font-size: 0.86rem;
+        color: var(--ivory-muted);
+      }
+
+      .vault-count strong {
+        color: var(--gold-bright);
+      }
+
+      .vault-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding: 0.35rem;
+        border-radius: var(--radius-sm);
+        background: rgba(18, 12, 15, 0.82);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      .filter-btn {
+        min-height: 38px;
+        padding: 0.4rem 0.95rem;
+        border-radius: 8px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--ivory-muted);
+        white-space: nowrap;
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .filter-btn:hover {
+        color: var(--ivory);
+        background: rgba(94, 11, 21, 0.32);
+      }
+
+      .filter-btn[aria-pressed='true'] {
+        background: var(--gold);
+        color: #160c05;
+        font-weight: 600;
+      }
+
+      .vault-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      @media (min-width: 640px) {
+        .vault-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .vault-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+      }
+
+      .trick-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        width: 100%;
+        height: 100%;
+        padding: 1.35rem 1.4rem;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        background: linear-gradient(160deg, rgba(24, 16, 20, 0.88) 0%, rgba(12, 10, 13, 0.94) 100%);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out);
+      }
+
+      .trick-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--gold-bright);
+        background: linear-gradient(160deg, rgba(42, 14, 21, 0.88) 0%, rgba(15, 11, 14, 0.96) 100%);
+      }
+
+      .trick-card.learned {
+        border-color: rgba(242, 217, 130, 0.48);
+      }
+
+      .trick-card-meta {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.76rem;
+        color: var(--text-dim);
+        margin-bottom: 0.65rem;
+      }
+
+      .trick-card-cat {
+        color: var(--gold);
+        font-weight: 500;
+      }
+
+      .trick-card-learned {
+        color: var(--gold-bright);
+        font-weight: 600;
+      }
+
+      .trick-card-title {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        line-height: 1.28;
+        color: var(--ivory);
+        margin-bottom: 0.5rem;
+      }
+
+      .trick-card-summary {
+        font-size: 0.88rem;
+        line-height: 1.56;
+        color: var(--ivory-muted);
+        flex: 1;
+        margin-bottom: 1rem;
+      }
+
+      .trick-card-footer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+      }
+
+      .trick-card-footer span:first-child {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .trick-card-action {
+        color: var(--gold-bright);
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .vault-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 3rem 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px dashed rgba(212, 175, 55, 0.28);
+        color: var(--ivory-muted);
+      }
+
+      /* Trick Detail Modal (<dialog>) */
+      .vault-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(620px, calc(100% - 1.5rem));
+        max-height: calc(100vh - 2.5rem);
+        overflow-y: auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--ivory);
+      }
+
+      .vault-dialog::backdrop {
+        background: rgba(6, 4, 6, 0.86);
+      }
+
+      .vault-dialog-card {
+        position: relative;
+        padding: clamp(1.5rem, 3.5vw, 2.25rem);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(212, 175, 55, 0.52);
+        background:
+          radial-gradient(ellipse 90% 35% at 50% 0%, rgba(94, 11, 21, 0.45), transparent 65%),
+          #130d10;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      }
+
+      .dialog-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        background: rgba(10, 10, 12, 0.65);
+        color: var(--ivory-muted);
+        transition:
+          color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .dialog-close:hover {
+        color: var(--gold-bright);
+        border-color: var(--gold-bright);
+      }
+
+      .dialog-kicker {
+        font-size: 0.78rem;
+        color: var(--gold);
+        letter-spacing: 0.1em;
+        margin-bottom: 0.45rem;
+        padding-right: 2.5rem;
+      }
+
+      .dialog-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        line-height: 1.2;
+        color: var(--ivory);
+        margin-bottom: 0.85rem;
+        padding-right: 2.5rem;
+      }
+
+      .dialog-patter {
+        padding: 0.85rem 1.05rem;
+        margin-bottom: 1.35rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.24);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1rem;
+        color: var(--gold-bright);
+      }
+
+      .dialog-subheading {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        margin-bottom: 0.45rem;
+      }
+
+      .dialog-props {
+        font-size: 0.92rem;
+        color: var(--ivory);
+        margin-bottom: 1.25rem;
+      }
+
+      .dialog-steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin-bottom: 1.4rem;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        color: var(--ivory-muted);
+      }
+
+      .dialog-steps li {
+        display: flex;
+        gap: 0.65rem;
+        align-items: baseline;
+      }
+
+      .dialog-step-num {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+
+      .dialog-secret-box {
+        margin-top: 0.85rem;
+        padding: 1rem 1.15rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(212, 175, 55, 0.34);
+        background: rgba(94, 11, 21, 0.26);
+        color: var(--ivory);
+        font-size: 0.92rem;
+        line-height: 1.62;
+      }
+
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
+      }
+
+      .dialog-actions-left {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
+        padding: 1.75rem clamp(1rem, 4vw, 2.5rem);
+        text-align: center;
+        color: var(--text-dim);
+        font-size: 0.85rem;
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .crystal-orb.reading {
+          animation: none;
+        }
+        .playing-card,
+        .cup-slot,
+        .cup-body,
+        .envelope-flap,
+        .envelope-letter {
+          transition-duration: 120ms;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="stage-spotlight" aria-hidden="true"></div>
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">The Illusionist's Parlour</a>
+      <button
+        type="button"
+        id="audio-toggle"
+        class="audio-toggle"
+        aria-pressed="false"
+        aria-label="Enable stage sound effects"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="audio-icon">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="audio-label">Sound Off</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <!-- Compact Theatrical Intro -->
+      <section class="parlour-hero" aria-label="Introduction">
+        <p class="hero-kicker">Velvet Stage · Four Live Illusions</p>
+        <h1 class="hero-title">Step Inside <em>The Parlour</em></h1>
+        <p class="hero-subtitle">
+          Every illusion below performs real sleight-of-hand, mathematics, or
+          misdirection directly on your screen. Choose an act to begin.
+        </p>
+      </section>
+
+      <!-- 4-Act Stage Tabs -->
+      <nav class="stage-tabs" role="tablist" aria-label="Choose a magic trick">
+        <button type="button" role="tab" class="stage-tab" id="tab-number" aria-controls="panel-number" aria-selected="true">
+          <span class="stage-tab-num">I.</span> Mind Reader
+        </button>
+        <button type="button" role="tab" class="stage-tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false">
+          <span class="stage-tab-num">II.</span> Vanishing Card
+        </button>
+        <button type="button" role="tab" class="stage-tab" id="tab-cups" aria-controls="panel-cups" aria-selected="false">
+          <span class="stage-tab-num">III.</span> Cup Shuffle
+        </button>
+        <button type="button" role="tab" class="stage-tab" id="tab-symbols" aria-controls="panel-symbols" aria-selected="false">
+          <span class="stage-tab-num">IV.</span> Symbol Reader
+        </button>
+      </nav>
+
+      <!-- =================================================================
+           ACT I: THE MIND-READING NUMBER TRICK
+           ================================================================= -->
+      <section id="panel-number" class="trick-panel" role="tabpanel" aria-labelledby="tab-number">
+        <header class="panel-header">
+          <p class="panel-kicker">Act I · Algebraic Mind Reading</p>
+          <h2 class="panel-title">The Sealed Prediction</h2>
+          <p class="panel-intro">
+            Keep your chosen number strictly in your head. Never type it—the
+            prediction sealed inside this crimson envelope will still match your
+            final answer.
+          </p>
+        </header>
+
+        <div class="mind-stage">
+          <div class="step-dots" id="mind-steps" aria-label="Trick progress">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="prompt-card" aria-live="polite">
+            <p class="prompt-step-label" id="mind-step-label">Step 1 of 5</p>
+            <h3 class="prompt-instruction" id="mind-instruction"></h3>
+            <p class="prompt-hint" id="mind-hint"></p>
+          </div>
+
+          <div class="envelope-wrap" id="envelope-wrap" aria-live="polite">
+            <div class="envelope-body">
+              <div class="envelope-letter">
+                <p class="letter-kicker">Your Final Number</p>
+                <p class="letter-number tabular-nums" id="letter-number">?</p>
+                <p class="letter-caption">Sealed before you even began</p>
+              </div>
+              <div class="envelope-front" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+              <div class="envelope-seal" aria-hidden="true">M</div>
+            </div>
+          </div>
+
+          <p class="mind-countdown" id="mind-countdown" aria-live="polite"></p>
+
+          <div class="action-row">
+            <button type="button" class="btn-gold" id="mind-next-btn">Next Step</button>
+            <button type="button" class="btn-velvet" id="mind-reset-btn">Start Over</button>
+          </div>
+        </div>
+
+        <div class="spoiler-zone">
+          <button
+            type="button"
+            class="spoiler-toggle"
+            aria-expanded="false"
+            aria-controls="spoiler-number"
+          >
+            How It Works?
+          </button>
+          <div class="spoiler-box" id="spoiler-number" hidden>
+            <strong>Classic Algebra in Disguise:</strong> Call your secret
+            number <em>x</em>. Multiplying by 2 gives <em>2x</em>. Adding our
+            secret even number <em>C</em> gives <em>2x + C</em>. Dividing by 2
+            turns it into <em>x + C/2</em>. Subtracting your original <em>x</em>
+            cancels it completely, always leaving <strong>C/2</strong>—no matter
+            which number you started with! Each replay chooses a fresh <em>C</em>.
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT II: THE VANISHING CARD TRICK
+           ================================================================= -->
+      <section id="panel-cards" class="trick-panel" role="tabpanel" aria-labelledby="tab-cards" hidden>
+        <header class="panel-header">
+          <p class="panel-kicker">Act II · Sleight of Mind</p>
+          <h2 class="panel-title">The Vanishing Card</h2>
+          <p class="panel-intro">
+            Silently lock your eyes onto one single card below. Don't click it
+            and don't say it aloud—simply remember its rank and suit, then click
+            “I've Chosen”.
+          </p>
+        </header>
+
+        <p class="cards-status" id="cards-status" aria-live="polite">
+          Pick one card in your mind from the six below.
+        </p>
+
+        <div class="cards-stage" id="cards-stage" data-testid="cards-stage">
+          <!-- Populated dynamically with SVG/CSS cards -->
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-gold" id="cards-action-btn">I've Chosen</button>
+          <button type="button" class="btn-velvet" id="cards-reset-btn">New Deal</button>
+        </div>
+
+        <div class="spoiler-zone">
+          <button
+            type="button"
+            class="spoiler-toggle"
+            aria-expanded="false"
+            aria-controls="spoiler-cards"
+          >
+            How It Works?
+          </button>
+          <div class="spoiler-box" id="spoiler-cards" hidden>
+            <strong>The Princess Card Illusion:</strong> Notice how all 6
+            initial cards are replaced by <strong>5 completely different cards</strong>
+            that match the same visual vibe (mixed red/black high cards and face
+            cards). Because your brain only tracks the single card you chose, it
+            feels impossible that we plucked out your exact card and tossed it
+            aside—when in truth, <em>all six</em> vanished!
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT III: THE DIGITAL COIN / CUP SHUFFLE
+           ================================================================= -->
+      <section id="panel-cups" class="trick-panel" role="tabpanel" aria-labelledby="tab-cups" hidden>
+        <header class="panel-header">
+          <p class="panel-kicker">Act III · Classic Sleight-of-Hand</p>
+          <h2 class="panel-title">The Golden Cups</h2>
+          <p class="panel-intro">
+            Follow the glowing sovereign beneath its brushed-gold goblet. Choose
+            your tempo, watch the rapid swaps, and tap the cup that hides the
+            coin.
+          </p>
+        </header>
+
+        <div class="cups-toolbar">
+          <div class="speed-group" role="group" aria-label="Shuffle speed">
+            <button type="button" class="speed-btn" data-speed="slow" aria-pressed="false">
+              Slow
+            </button>
+            <button type="button" class="speed-btn" data-speed="magician" aria-pressed="true">
+              Magician Speed
+            </button>
+            <button type="button" class="speed-btn" data-speed="master" aria-pressed="false">
+              Master Speed
+            </button>
+          </div>
+          <p class="cups-score tabular-nums" id="cups-score">
+            Wins: <strong>0</strong> · Streak: <strong>0</strong>
+          </p>
+        </div>
+
+        <p class="cups-message" id="cups-message" aria-live="polite">
+          Ready to test your eye? Click Start Shuffle.
+        </p>
+
+        <div class="cups-table" id="cups-table" data-testid="cups-table">
+          <div class="table-horizon" aria-hidden="true"></div>
+          <div class="coin-token" id="coin-token" aria-hidden="true"></div>
+          <!-- 3 ornate golden cups rendered by JS -->
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-gold" id="cups-start-btn">Start Shuffle</button>
+        </div>
+
+        <div class="spoiler-zone">
+          <button
+            type="button"
+            class="spoiler-toggle"
+            aria-expanded="false"
+            aria-controls="spoiler-cups"
+          >
+            How It Works?
+          </button>
+          <div class="spoiler-box" id="spoiler-cups" hidden>
+            <strong>Honest Sleight-of-Hand:</strong> No trickery here—the coin
+            genuinely stays beneath its starting cup ID throughout every CSS
+            position swap. Magicians advise picking a single focal point above
+            the rims rather than chasing individual goblets with your eyes!
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT IV: THE MYSTIC SYMBOL READER (9-MULTIPLE ILLUSION)
+           ================================================================= -->
+      <section id="panel-symbols" class="trick-panel" role="tabpanel" aria-labelledby="tab-symbols" hidden>
+        <header class="panel-header">
+          <p class="panel-kicker">Act IV · Numerology & Divination</p>
+          <h2 class="panel-title">The Mystic Symbol Reader</h2>
+          <p class="panel-intro">
+            Follow three quick calculations on any two-digit number, find the
+            matching symbol in the chart, and concentrate on it while the
+            crystal ball gazes back.
+          </p>
+        </header>
+
+        <div class="symbol-layout">
+          <div class="symbol-grid-wrap" aria-label="Symbol lookup table from 1 to 99">
+            <div class="symbol-grid" id="symbol-grid">
+              <!-- 1 to 99 generated dynamically -->
+            </div>
+          </div>
+
+          <div class="crystal-panel">
+            <ol class="crystal-steps">
+              <li>
+                <span class="crystal-step-num">1.</span>
+                <span>Think of any two-digit number (for example, <strong>42</strong>).</span>
+              </li>
+              <li>
+                <span class="crystal-step-num">2.</span>
+                <span>Add its two digits together (4 + 2 = <strong>6</strong>).</span>
+              </li>
+              <li>
+                <span class="crystal-step-num">3.</span>
+                <span>Subtract that sum from your original number (42 − 6 = <strong>36</strong>).</span>
+              </li>
+              <li>
+                <span class="crystal-step-num">4.</span>
+                <span>Locate your result on the left and stare at its symbol.</span>
+              </li>
+            </ol>
+
+            <div>
+              <div class="crystal-orb" id="crystal-orb" aria-live="polite">
+                <span class="crystal-symbol placeholder" id="crystal-symbol" aria-label="Crystal ball awaiting reveal">✦</span>
+              </div>
+              <div class="crystal-pedestal" aria-hidden="true" style="margin: -14px auto 0;"></div>
+            </div>
+
+            <p class="crystal-label" id="crystal-label" aria-live="polite">
+              Focus quietly on your symbol…
+            </p>
+
+            <div class="action-row" style="margin-top: 0;">
+              <button type="button" class="btn-gold" id="symbol-reveal-btn">Reveal My Symbol</button>
+              <button type="button" class="btn-velvet" id="symbol-refresh-btn">New Chart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="spoiler-zone">
+          <button
+            type="button"
+            class="spoiler-toggle"
+            aria-expanded="false"
+            aria-controls="spoiler-symbols"
+          >
+            How It Works?
+          </button>
+          <div class="spoiler-box" id="spoiler-symbols" hidden>
+            <strong>The Secret of Nine:</strong> Every two-digit number is
+            <em>10a + b</em>. When you subtract <em>(a + b)</em>, the <em>b</em>
+            vanishes and you are always left with <em>9a</em>—a multiple of 9
+            (9, 18, 27, 36, 45, 54, 63, 72, or 81). Every multiple of 9 in the
+            chart secretly displays the exact same symbol each round!
+            <em>Notice the highlighted tiles in the chart above.</em>
+          </div>
+        </div>
+      </section>
+      <!-- =================================================================
+           THE GRAND VAULT: 30 MORE MAGIC TRICKS & ILLUSIONS
+           ================================================================= -->
+      <section class="vault-section" id="vault" aria-labelledby="vault-title">
+        <header class="vault-header">
+          <p class="hero-kicker">The Grand Vault · Complete Playbook</p>
+          <h2 id="vault-title" class="panel-title">30 More Magic Tricks to Master</h2>
+          <p class="panel-intro">
+            Explore thirty authentic sleights, mentalism scripts, everyday
+            illusions, and math miracles. Filter by discipline, reveal each
+            secret when ready, and track the tricks you learn.
+          </p>
+        </header>
+
+        <div class="vault-controls">
+          <div class="vault-top-row">
+            <div class="vault-search-wrap">
+              <svg class="vault-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+              </svg>
+              <label for="vault-search" class="sr-only">Search 30 magic tricks</label>
+              <input
+                type="search"
+                id="vault-search"
+                class="vault-search"
+                placeholder="Search tricks, props, or secrets…"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="vault-meta-actions">
+              <span class="vault-count tabular-nums" id="vault-progress">
+                Learned: <strong>0</strong> of 30
+              </span>
+              <button type="button" class="btn-velvet" id="vault-random-btn">
+                Surprise Me
+              </button>
+            </div>
+          </div>
+
+          <div class="vault-filters" role="group" aria-label="Filter tricks by category" id="vault-filters">
+            <button type="button" class="filter-btn" data-category="All" aria-pressed="true">All (30)</button>
+            <button type="button" class="filter-btn" data-category="Cards" aria-pressed="false">Cards (6)</button>
+            <button type="button" class="filter-btn" data-category="Coins & Everyday" aria-pressed="false">Coins &amp; Everyday (6)</button>
+            <button type="button" class="filter-btn" data-category="Mind Reading" aria-pressed="false">Mind Reading (6)</button>
+            <button type="button" class="filter-btn" data-category="Math Magic" aria-pressed="false">Math Magic (6)</button>
+            <button type="button" class="filter-btn" data-category="Optical & Parlour" aria-pressed="false">Optical &amp; Parlour (6)</button>
+          </div>
+        </div>
+
+        <div class="vault-grid" id="vault-grid" data-testid="vault-grid">
+          <!-- 30 trick cards rendered cleanly by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Vault Trick Detail Modal -->
+    <dialog id="vault-dialog" class="vault-dialog" aria-labelledby="dialog-title">
+      <div class="vault-dialog-card">
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Close trick instructions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <p class="dialog-kicker tabular-nums" id="dialog-kicker"></p>
+        <h3 class="dialog-title" id="dialog-title"></h3>
+        <blockquote class="dialog-patter" id="dialog-patter"></blockquote>
+
+        <p class="dialog-subheading">Props Needed</p>
+        <p class="dialog-props" id="dialog-props"></p>
+
+        <p class="dialog-subheading">Performance Steps</p>
+        <ol class="dialog-steps" id="dialog-steps"></ol>
+
+        <button type="button" class="spoiler-toggle" id="dialog-secret-btn" aria-expanded="false" aria-controls="dialog-secret-box">
+          Reveal the Secret
+        </button>
+        <div class="dialog-secret-box" id="dialog-secret-box" hidden></div>
+
+        <div class="dialog-actions">
+          <div class="dialog-actions-left">
+            <button type="button" class="btn-gold" id="dialog-learn-btn">Mark as Learned</button>
+          </div>
+          <button type="button" class="btn-velvet" id="dialog-done-btn">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      The Illusionist's Parlour · All illusions and audio chimes run locally in your browser.
+    </footer>
+
+    <script>
+      /* =====================================================================
+         THE ILLUSIONIST'S PARLOUR — INTERACTIVE ENGINE
+         Pure magic-trick logic delimited below for deterministic unit testing.
+         ===================================================================== */
+
+      /* @PURE_LOGIC_START */
+      const NUMBER_TRICK_CONSTANTS = [8, 10, 12, 14, 16, 18, 20, 24, 26];
+
+      /**
+       * Creates the 5-step algebraic mind-reading script for an even constant `c`.
+       */
+      function buildNumberTrickSteps(constantValue) {
+        const finalAnswer = constantValue / 2;
+        return {
+          constant: constantValue,
+          answer: finalAnswer,
+          steps: [
+            {
+              label: 'Step 1 of 5',
+              title: 'Think of any whole number.',
+              hint: 'Keep it small and comfortable to double in your head—between 1 and 20 works splendidly.',
+            },
+            {
+              label: 'Step 2 of 5',
+              title: 'Double your number.',
+              hint: 'Multiply the number in your mind by 2.',
+            },
+            {
+              label: 'Step 3 of 5',
+              title: `Add ${constantValue} to your total.`,
+              hint: 'Take your time—mental arithmetic makes the magic sweeter.',
+            },
+            {
+              label: 'Step 4 of 5',
+              title: 'Divide that sum in half.',
+              hint: 'Split your current total cleanly by 2.',
+            },
+            {
+              label: 'Step 5 of 5',
+              title: 'Subtract your original number.',
+              hint: 'Take away the very first number you thought of. Hold what remains silently.',
+            },
+          ],
+        };
+      }
+
+      /**
+       * Three disjoint card-illusion pairs (6 starting cards -> 5 completely different cards).
+       */
+      const CARD_TRICK_SETS = [
+        {
+          initial: [
+            { rank: 'A', suit: 'spades' },
+            { rank: 'Q', suit: 'hearts' },
+            { rank: 'K', suit: 'diamonds' },
+            { rank: 'J', suit: 'clubs' },
+            { rank: '10', suit: 'hearts' },
+            { rank: '9', suit: 'spades' },
+          ],
+          remaining: [
+            { rank: 'K', suit: 'spades' },
+            { rank: 'J', suit: 'hearts' },
+            { rank: 'Q', suit: 'diamonds' },
+            { rank: 'A', suit: 'clubs' },
+            { rank: '10', suit: 'diamonds' },
+          ],
+        },
+        {
+          initial: [
+            { rank: 'K', suit: 'hearts' },
+            { rank: 'A', suit: 'diamonds' },
+            { rank: 'Q', suit: 'spades' },
+            { rank: 'J', suit: 'diamonds' },
+            { rank: '8', suit: 'clubs' },
+            { rank: '10', suit: 'spades' },
+          ],
+          remaining: [
+            { rank: 'Q', suit: 'clubs' },
+            { rank: 'K', suit: 'clubs' },
+            { rank: 'J', suit: 'spades' },
+            { rank: '9', suit: 'hearts' },
+            { rank: 'A', suit: 'hearts' },
+          ],
+        },
+        {
+          initial: [
+            { rank: 'Q', suit: 'clubs' },
+            { rank: 'J', suit: 'spades' },
+            { rank: '9', suit: 'diamonds' },
+            { rank: 'K', suit: 'hearts' },
+            { rank: 'A', suit: 'spades' },
+            { rank: '8', suit: 'hearts' },
+          ],
+          remaining: [
+            { rank: '10', suit: 'clubs' },
+            { rank: 'Q', suit: 'hearts' },
+            { rank: 'K', suit: 'diamonds' },
+            { rank: '9', suit: 'spades' },
+            { rank: 'J', suit: 'clubs' },
+          ],
+        },
+      ];
+
+      /**
+       * Difficulty presets for The Golden Cups sleight-of-hand game.
+       */
+      const CUP_DIFFICULTIES = {
+        slow: { label: 'Slow', swaps: 5, durationMs: 620, pauseMs: 110 },
+        magician: { label: 'Magician Speed', swaps: 7, durationMs: 400, pauseMs: 70 },
+        master: { label: 'Master Speed', swaps: 9, durationMs: 250, pauseMs: 45 },
+      };
+
+      /**
+       * Generates a sequence of cup-slot swap pairs guaranteeing no identical consecutive swap.
+       */
+      function generateSwapPlan(swapCount, rng = Math.random) {
+        const pairs = [
+          [0, 1],
+          [1, 2],
+          [0, 2],
+        ];
+        const plan = [];
+        let lastIndex = -1;
+        for (let i = 0; i < swapCount; i += 1) {
+          let choice = Math.floor(rng() * pairs.length);
+          if (choice === lastIndex) {
+            choice = (choice + 1) % pairs.length;
+          }
+          lastIndex = choice;
+          plan.push(pairs[choice].slice());
+        }
+        return plan;
+      }
+
+      /**
+       * Mystical symbol palette (Unicode glyphs guaranteed to render crisply with no external images).
+       */
+      const MYSTIC_SYMBOLS = [
+        { glyph: '☽', name: 'Silver Crescent' },
+        { glyph: '☀', name: 'Golden Sun' },
+        { glyph: '★', name: 'North Star' },
+        { glyph: '♛', name: 'Velvet Crown' },
+        { glyph: '♜', name: 'Obsidian Rook' },
+        { glyph: '⚜', name: 'Fleur-de-Lis' },
+        { glyph: '⚷', name: 'Parlour Key' },
+        { glyph: '❖', name: 'Gilded Diamond' },
+        { glyph: '♠', name: 'Royal Spade' },
+        { glyph: '♥', name: 'Crimson Heart' },
+        { glyph: '♦', name: 'Ruby Diamond' },
+        { glyph: '♣', name: 'Ebony Club' },
+        { glyph: '∞', name: 'Endless Ribbon' },
+        { glyph: '◈', name: 'Prism Sigil' },
+        { glyph: '✧', name: 'Sparkle Rune' },
+        { glyph: '☥', name: 'Ancient Ankh' },
+      ];
+
+      /**
+       * Generates the 1..99 lookup chart where every multiple of 9 (9..81, plus 90 & 99)
+       * shares the exact same secret symbol.
+       */
+      function generateSymbolChart(rng = Math.random) {
+        const secretIndex = Math.floor(rng() * MYSTIC_SYMBOLS.length);
+        const secretSymbol = MYSTIC_SYMBOLS[secretIndex];
+        const others = MYSTIC_SYMBOLS.filter((_, idx) => idx !== secretIndex);
+
+        const cells = [];
+        for (let num = 1; num <= 99; num += 1) {
+          const isMultipleOfNine = num % 9 === 0;
+          const symbol = isMultipleOfNine
+            ? secretSymbol
+            : others[Math.floor(rng() * others.length)];
+          cells.push({
+            number: num,
+            isMultipleOfNine,
+            glyph: symbol.glyph,
+            name: symbol.name,
+          });
+        }
+        return { secretSymbol, cells };
+      }
+      /**
+       * 30 additional authentic magic tricks & mind-reading illusions across 5 disciplines.
+       */
+      const MORE_TRICKS = [
+        // --- Cards (6) ---
+        {
+          id: 1,
+          title: 'The 21-Card Mental Location',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: '21 random playing cards',
+          patter: 'Your chosen card will wander freely, yet gravity pulls it straight to the center.',
+          summary: 'Deal into three columns three times—their secret card always lands dead center.',
+          steps: [
+            'Have the spectator mentally choose any card from 21 face-up cards.',
+            'Deal the 21 cards face-up into 3 columns of 7 cards (left, center, right).',
+            'Ask which column holds their card and gather all 3 packets placing theirs in the middle.',
+            'Repeat the deal and middle-sandwich process two more times (3 deals total).',
+            'Deal face-down counting aloud: the 11th card is always their exact choice.',
+          ],
+          secret: 'Each middle-sandwich cuts the possible range by two-thirds (21 → 7 → 3 → 1), forcing the chosen card mathematically to position 11 on the third pass.',
+        },
+        {
+          id: 2,
+          title: 'The Key Card Force',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Standard 52-card deck',
+          patter: 'Even buried beneath fifty strangers, a card leaves a faint fingerprint on its neighbor.',
+          summary: 'Memorize the bottom card once to spot any spectator’s selection effortlessly.',
+          steps: [
+            'Secretly glimpse and remember the bottom card of the deck (your Key Card).',
+            'Let a spectator draw any card, remember it, and set it on top of the deck.',
+            'Have them cut the deck cleanly in half and place the bottom half on top.',
+            'Spread the cards face-up looking for your Key Card—their selection sits right next to it.',
+            'Pause dramatically, then slide out the card directly beside your Key Card.',
+          ],
+          secret: 'Cutting puts the bottom card (your Key Card) directly onto the top card (their selection). Give the deck straight cuts only, never riffle shuffles.',
+        },
+        {
+          id: 3,
+          title: 'The Four Aces from Nowhere',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Standard deck with 4 Aces pre-loaded',
+          patter: 'Four separate hands dealt fairly—yet royalty always reunites.',
+          summary: 'A spectator deals four piles and snaps their fingers to reveal an Ace atop every pile.',
+          steps: [
+            'Before starting, secretly place all 4 Aces on top of the deck.',
+            'Ask a spectator to deal cards cleanly into 4 equal face-down piles, or cut into 4 stacks from left to right.',
+            'Have them move 3 cards from the top of the far-right pile to the bottom, then deal 1 card onto each other pile.',
+            'Repeat for the other three piles moving right-to-left until the Aces return atop every stack.',
+            'Turn over all four top cards at once to reveal all 4 Aces.',
+          ],
+          secret: 'Because you dealt 3 sacrificial cards off the Aces-stack first, the final 3 cards dealt onto the other three piles are the hidden Aces themselves.',
+        },
+        {
+          id: 4,
+          title: 'The Turn-Over Card Locator',
+          category: 'Cards',
+          difficulty: 'Intermediate',
+          props: 'Standard 52-card deck',
+          patter: 'When you turn your back, one single card refuses to face the same way.',
+          summary: 'A card placed inside a seemingly normal deck magically flips face-up by itself.',
+          steps: [
+            'While squaring the deck casually, secretly flip the bottom card face-up beneath the pack.',
+            'Fan the cards carefully (hiding the bottom face-up card) so a spectator draws one.',
+            'While they memorize their card, smoothly turn the entire deck upside-down in your hand.',
+            'Ask them to slide their face-down card squarely into the middle of the deck.',
+            'Cover the deck, turn it right-side up again, and flip the top card back to normal.',
+            'Spread the deck: their card is the lone face-up card staring back at everyone.',
+          ],
+          secret: 'Reversing the deck while their attention is on their card creates an inverted sandwich so they unknowingly insert their card upside-down relative to the rest.',
+        },
+        {
+          id: 5,
+          title: 'The Cross-Cut Force',
+          category: 'Cards',
+          difficulty: 'Intermediate',
+          props: 'Standard deck (desired card on top)',
+          patter: 'Cut wherever fate guides your hand—mark the exact spot before we peek.',
+          summary: 'A brief pause and crossed packet convince the audience they chose a random cut.',
+          steps: [
+            'Know the top card of the deck (or pre-place a prediction matching it).',
+            'Ask a spectator to cut roughly half the deck onto the table.',
+            'Pick up the bottom half and lay it crosswise on top of the upper half to "mark the cut."',
+            'Chat for ten seconds about fairness and free choice to erase the exact visual memory.',
+            'Lift the top crossed packet and tell them to look at the card "they cut to" on the lower stack.',
+          ],
+          secret: 'The card resting atop the lower half is actually the original top card! Ten seconds of casual patter makes spectators forget which packet originally sat on top.',
+        },
+        {
+          id: 6,
+          title: 'The Whispering Joker Sandwich',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Standard deck plus 2 Jokers',
+          patter: 'These two mischievous guards never let a stranger wander far.',
+          summary: 'Place two face-up Jokers atop and beneath the deck—they capture the chosen card between them.',
+          steps: [
+            'Have a spectator choose a card and control it to the bottom of the deck (using a casual cut or peek).',
+            'Place one Joker face-up on top of the deck and the second Joker face-up on the bottom.',
+            'Announce the Jokers will jump through fifty cards to catch the selection.',
+            'Deal quickly into a ribbon or perform a simple table cut bringing the bottom stack on top.',
+            'Spread the deck face-down: the two face-up Jokers now sit cleanly on either side of their secret card.',
+          ],
+          secret: 'Cutting the bottom half to the top connects the top Joker directly to the bottom Joker—with the controlled card trapped invisibly right between them.',
+        },
+
+        // --- Coins & Everyday (6) ---
+        {
+          id: 7,
+          title: 'The French Drop Vanish',
+          category: 'Coins & Everyday',
+          difficulty: 'Intermediate',
+          props: 'One large coin (quarter or half-dollar)',
+          patter: 'Watch the metal breathe once before stepping straight into thin air.',
+          summary: 'The single most iconic sleight-of-hand coin vanish in close-up magic.',
+          steps: [
+            'Hold the coin upright by its edges between your right thumb and index/middle fingertips.',
+            'Bring your left hand over as if reaching to pinch and take the coin inside your palm.',
+            'As your left fingers hide the coin, simply relax your right thumb so the coin drops softly into your right finger palm.',
+            'Close your left fist around air and follow it intensely with your eyes.',
+            'Blow softly across your left fist and slowly open empty fingers.',
+          ],
+          secret: 'Audiences always look wherever your eyes go. Keep your right hand naturally relaxed at your side holding the coin curled against the lower fingers.',
+        },
+        {
+          id: 8,
+          title: 'The Vanishing Salt Shaker',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Small shaker or heavy coin + paper napkin',
+          patter: 'Watch closely—it will pass straight through solid oak wood.',
+          summary: 'Wrap a shaker tightly in a napkin and slam it flat onto the table, leaving only paper.',
+          steps: [
+            'Sit at a table with a napkin laid snugly over a small salt shaker or chunky coin.',
+            'Mold the napkin around the object so it retains its exact cylindrical silhouette.',
+            'Lift the wrapped shape to knock the table playfully, then pull it near the table edge on the "second tap."',
+            'Let the object silently slip off the edge straight into your lap while the stiff napkin holds its shape.',
+            'Bring your empty-wrapped napkin over the table, whisper a word, and smash it completely flat.',
+          ],
+          secret: 'The crisp molded paper holds the illusion of weight and form while the real object rests quietly in your lap. Glance strictly at the napkin the entire time.',
+        },
+        {
+          id: 9,
+          title: 'The Jumping Rubber Band',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One stretchy rubber band',
+          patter: 'Elastic remembers its twin fingers better than you expect.',
+          summary: 'A rubber band strapped tight around two fingers snaps instantly across to the other two.',
+          steps: [
+            'Loop a rubber band snugly twice around the base of your index and middle fingers (back of hand facing audience).',
+            'Stretch the palm-side loop gently away from your palm and curl all four fingertips snugly inside that single loop.',
+            'Turn the back of your hand straight toward the spectator so the band looks locked on fingers 1 & 2.',
+            'Simply straighten all four fingers open in one crisp snap.',
+            'The band leaps instantaneously onto your ring and pinky fingers!',
+          ],
+          secret: 'Curling all four fingertips under the band pre-loads a hidden bridge across all four digits. Opening the hand releases the trapped band straight onto the outer pair.',
+        },
+        {
+          id: 10,
+          title: 'The Floating Pencil',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One unsharpened wooden pencil',
+          patter: 'Every ounce of gravity hesitates once the wrist aligns.',
+          summary: 'Open your fingers cleanly while a pencil clings horizontally beneath your floating palm.',
+          steps: [
+            'Face your right palm away from the audience and press the pencil diagonally across your palm.',
+            'Bring your left hand up to "steady" your right wrist from behind.',
+            'Secretly extend your hidden left index finger horizontally out underneath the pencil shaft.',
+            'Slowly peel your right fingers open one by one so the pencil hangs suspended in plain view.',
+            'To end cleanly, grip the pencil again with your right hand before pulling the left hand away.',
+          ],
+          secret: 'From straight ahead, the extended left index finger vanishes completely behind your right palm, acting as an invisible shelf beneath the pencil.',
+        },
+        {
+          id: 11,
+          title: 'The Pen Through Borrowed Bill',
+          category: 'Coins & Everyday',
+          difficulty: 'Intermediate',
+          props: 'One crisp dollar bill + capped pen',
+          patter: 'Paper tears easily—unless it refuses to acknowledge the pen.',
+          summary: 'Push a solid pen seemingly right through the center of a bill, then show it unharmed.',
+          steps: [
+            'Fold a crisp bill in half widthwise, then fold an accordion pleat across the center.',
+            'Slip the pen tip behind the center crease from the rear angle facing you.',
+            'Show the front: angle the bill slightly upward so the barrel looks to pierce straight out of the middle.',
+            'Slowly glide the pen straight downward as if slicing paper cleanly in half.',
+            'Snap the bill flat taut between both thumbs to show not a single pinhole exists.',
+          ],
+          secret: 'The folded bill acts like a shallow envelope allowing the pen to pass cleanly behind the rear flap without ever puncturing the front paper.',
+        },
+        {
+          id: 12,
+          title: 'The Teleporting Sugar Cubes',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: '4 sugar cubes (or dice) + 2 paper cups',
+          patter: 'Two silent cubes prefer sharing the warmth of one roof.',
+          summary: 'Place one cube under each cup and magically gather all three under a single cup.',
+          steps: [
+            'Show 3 cubes openly while secretly keeping a 4th cube finger-palmed in your right hand.',
+            'Place Cup A over 1 cube and place the remaining 2 cubes atop or beneath Cup B.',
+            'Tap Cup A lightly, pick up one cube from the table ostensibly into your hand, and drop it into your lap during casual conversation.',
+            'Lift Cup B while smoothly loading the palmed 4th cube under it as you set it down.',
+            'Reveal Cup A completely empty and Cup B holding all 3 cubes!',
+          ],
+          secret: 'Starting "one ahead" with a secret extra cube transforms an ordinary cup lift into an impossible teleportation without rapid sleights.',
+        },
+
+        // --- Mind Reading (6) ---
+        {
+          id: 13,
+          title: 'The Gray Elephant from Denmark',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure spoken mentalism)',
+          patter: 'Let your reflexes answer before logic interferes.',
+          summary: 'A rapid arithmetic funnel guides nearly every listener straight to Denmark and an Elephant.',
+          steps: [
+            'Tell them to pick any whole number from 2 to 10 and multiply it by 9.',
+            'Ask them to add the two digits of their answer together (always equals 9).',
+            'Have them subtract 5 from that total (always equals 4).',
+            'Assign letters A=1, B=2, C=3, D=4… and ask them to think of a country starting with their letter.',
+            'Take the second letter of that country and imagine a large gray animal starting with it.',
+            'Pause, then say: "Funny—there aren’t many gray elephants in Denmark!"',
+          ],
+          secret: 'Every number from 2×9 to 10×9 reduces to digit-sum 9. Subtracting 5 always gives 4 (D), prompting "Denmark" and then letter E → "Elephant."',
+        },
+        {
+          id: 14,
+          title: 'The Book Test Page Peek',
+          category: 'Mind Reading',
+          difficulty: 'Intermediate',
+          props: 'Any paperback novel',
+          patter: 'Read a single sentence inside your mind—ink carries louder than voice.',
+          summary: 'Force a spectator onto a memorized page using a timeless bookmark or 1089 calculation.',
+          steps: [
+            'Beforehand, memorize the opening sentence on page 108 (or page 89) of a borrowed-looking book.',
+            'Guide the spectator through the 1089 number routine (Trick #19 below) to land secretly on 1089.',
+            'Ask them to turn to page 108, word 9 (or first line of page 108).',
+            'Hold their gaze quietly, scribble a few clues on a napkin, and slowly read the sentence word for word.',
+          ],
+          secret: 'Because the audience believes the page was born from their own random 3-digit number, memorizing one single line feels like impossible telepathy.',
+        },
+        {
+          id: 15,
+          title: 'Which Hand Holds the Coin?',
+          category: 'Mind Reading',
+          difficulty: 'Intermediate',
+          props: 'One small coin',
+          patter: 'A closed fist keeps secrets—yet your skin forgets to lie.',
+          summary: 'Read subtle pale knuckles and temperature differences to pinpoint the hidden coin.',
+          steps: [
+            'Turn your back and have the spectator hide a coin in one fist.',
+            'Ask them to stretch the coin-hand high above their head for 20 seconds while keeping the other arm low.',
+            'Turn around and tell them to bring both closed fists cleanly together directly in front of you.',
+            'Glance quietly at the backs of both hands before making your dramatic call.',
+            'Point straight to the paler, slightly cooler hand—it holds the coin!',
+          ],
+          secret: 'Raising one arm drains blood slightly for twenty seconds, leaving that hand visibly paler than the relaxed hand lowered beside their waist.',
+        },
+        {
+          id: 16,
+          title: 'The Red Hammer Reflex',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure pacing)',
+          patter: 'Do not calculate—just let the first flash inside your mind escape.',
+          summary: 'Rapid simple arithmetic clears working memory so nearly 80% of listeners picture a red hammer.',
+          steps: [
+            'Rapid-fire ask: "What is 1+5? 2+4? 3+3? 4+2? 5+1?" at a brisk rhythmic tempo.',
+            'Ask them to repeat the number "6" quickly three times.',
+            'Without pausing half a second, snap your fingers and say: "Quick—first tool and color!"',
+            'Hold up your scribbled prediction on a folded card: "Red Hammer."',
+          ],
+          secret: 'Speed suppresses analytical filtering, dropping people onto their strongest statistical default prototypes: primary red and the household hammer.',
+        },
+        {
+          id: 17,
+          title: 'The Birthday Month & Day Read',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Calculator or pen and paper',
+          patter: 'Give me one tangled result and I will pull your birth date straight out of it.',
+          summary: 'A slick arithmetic cipher outputs a spectator’s exact MMDD birthday in one glance.',
+          steps: [
+            'Have them take their birth month number (Jan=1 … Dec=12) and multiply it by 4.',
+            'Add 9 to the result, then multiply the whole sum by 25.',
+            'Add their birth day (1–31) and tell you the final number aloud.',
+            'Silently subtract 225 from their number in your head.',
+            'The first 1–2 digits are their month; the last 2 digits are their exact day!',
+          ],
+          secret: 'Expanding ((M × 4 + 9) × 25) + D simplifies to 100M + 225 + D. Subtracting 225 cleanly leaves MMDD!',
+        },
+        {
+          id: 18,
+          title: 'The Psychological Card Whisper',
+          category: 'Mind Reading',
+          difficulty: 'Advanced',
+          props: 'Folded prediction note',
+          patter: 'Make a card vivid in your imagination—not plain, not too busy.',
+          summary: 'Subtle vocal cues nudge intuitive listeners toward the Ace of Spades or Queen of Hearts.',
+          steps: [
+            'Write "Queen of Hearts" on a folded prediction card tucked under a glass.',
+            'Ask them to imagine all cards flashing past quickly: "Pick one that stands out—red feels warm, royal, unmistakably vivid."',
+            'If they say Queen of Hearts, flip the card directly under the glass for a miracle.',
+            'If they pick another card, smile and treat the note as a "near miss" before offering the card trick next.',
+          ],
+          secret: 'Social mentalism pairs gentle verbal anchoring (vivid, royal, red) with bold presentation. When it lands cleanly, it becomes an unforgettable story.',
+        },
+
+        // --- Math Magic (6) ---
+        {
+          id: 19,
+          title: 'The 1089 Miracle',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Paper, pen, and sealed note reading "1089"',
+          patter: 'Choose three digits completely free—history already wrote the ending.',
+          summary: 'Reverse, subtract, reverse again, and add: every valid 3-digit number collapses into 1089.',
+          steps: [
+            'Hand someone a sealed note containing the number 1089.',
+            'Ask them to write any 3-digit number whose first and last digits differ by at least 2 (e.g., 734).',
+            'Have them reverse it (437) and subtract the smaller from the larger (734 − 437 = 297).',
+            'Now reverse that difference (792) and add both together (297 + 792).',
+            'Have them open the sealed note—it reads 1089 every single time!',
+          ],
+          secret: 'Subtracting a reversed 3-digit number always produces a multiple of 99 whose middle digit is 9 and outer digits sum to 9. Reversing and adding always yields 1089.',
+        },
+        {
+          id: 20,
+          title: 'The Magic Square of Any Number',
+          category: 'Math Magic',
+          difficulty: 'Intermediate',
+          props: 'Napkin and pen',
+          patter: 'Give me any number over twenty—I will weave it into every row, column, and corner.',
+          summary: 'Build a dazzling 4×4 grid in 10 seconds where over 16 combinations sum to their target number.',
+          steps: [
+            'Ask a spectator for any target number N between 22 and 99 (let’s call N − 20 = K).',
+            'Draw a 4×4 grid and fill row 1: [K] [1] [12] [7].',
+            'Row 2: [11] [8] [K-1] [2]. Row 3: [5] [10] [3] [K+2].',
+            'Row 4: [4] [K+1] [6] [9].',
+            'Invite them to add every row, column, both diagonals, and all four corners—each equals N!',
+          ],
+          secret: 'Start from a classic base square summing to 20 and offset four balanced diagonal positions by K = N − 20.',
+        },
+        {
+          id: 21,
+          title: 'Lightning 11 Multiplication',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (mental speed stunt)',
+          patter: 'Throw any two-digit number at me—I will multiply by eleven before you blink.',
+          summary: 'Split the two digits apart and drop their sum squarely between them.',
+          steps: [
+            'Ask for any two-digit number, such as 43.',
+            'Add its two digits together: 4 + 3 = 7.',
+            'Slip that sum between the original digits: 4_7_3 → 473!',
+            'If the sum reaches 10 or more (e.g., 78 → 7+8=15), put down 5 and carry the 1 onto the first digit: 858.',
+          ],
+          secret: 'Multiplying by 11 is identical to (10x + y) + (100x + 10y), shifting the left digit up one place while summing the center.',
+        },
+        {
+          id: 22,
+          title: 'The Mysterious Clock Tap',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Imaginary or drawn clock face (1–12)',
+          patter: 'Think of an hour and follow my finger silently—stop me when you count twenty.',
+          summary: 'Tap randomly around a clock face then backward—their silent count ends straight on their secret hour.',
+          steps: [
+            'Ask a spectator to silently pick any hour from 1 to 12.',
+            'Tap random hours aloud while they count silently upward starting from their secret hour.',
+            'On your 8th tap, begin moving strictly counterclockwise: 12, 11, 10, 9…',
+            'Tell them to shout "STOP!" the instant their secret count reaches 20.',
+            'Your fingertip rests squarely on their original secret hour!',
+          ],
+          secret: 'Because 8 random taps plus 12 steps backward equals 20 total beats, subtracting their starting hour from 20 lands identically on their exact starting digit on the clock.',
+        },
+        {
+          id: 23,
+          title: 'The Always-Four Ending',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (spoken word chain)',
+          patter: 'Every English number—small or colossal—is secretly pulled toward one single word.',
+          summary: 'Count the letters in any spelled-out number repeatedly and you inevitably hit 4.',
+          steps: [
+            'Have someone pick any number in English, say "thirteen."',
+            'Count its letters: T-H-I-R-T-E-E-N = 8 letters.',
+            'Spell "eight" and count again: E-I-G-H-T = 5 letters.',
+            'Spell "five" = 4 letters. Spell "four" = 4 letters… locked forever!',
+            'Reveal your folded prediction: "You ended on 4 — the cosmic number."',
+          ],
+          secret: 'Nearly all English number names have fewer letters than their numeric value, shrinking straight to 4, the only English number equal to its own letter count.',
+        },
+        {
+          id: 24,
+          title: 'The Calendar Cross Trick',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Any wall or phone calendar',
+          patter: 'Circle any four neighboring days—I already know their diagonal gap.',
+          summary: 'Draw a 2×2 box anywhere on a calendar; multiply the diagonals and subtract—always 7.',
+          steps: [
+            'Have a friend draw a 2×2 square around any four touching dates on a calendar.',
+            'Multiply the top-left date by the bottom-right date.',
+            'Multiply the top-right date by the bottom-left date.',
+            'Subtract the smaller product from the larger product.',
+            'Before they answer, announce confidently: "The difference is 7!"',
+          ],
+          secret: 'If top-left is d, the box holds d, d+1, d+7, and d+8. Expanding (d+1)(d+7) − d(d+8) cancels d² and 8d, always leaving exactly 7.',
+        },
+
+        // --- Optical & Parlour (6) ---
+        {
+          id: 25,
+          title: 'The Unbreakable Pencil Knot',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'A piece of string and a pencil (or buttonhole)',
+          patter: 'Knots tighten when pulled—except when tied with geometry instead of tension.',
+          summary: 'Loop a string around a friend’s buttonhole so it looks hopelessly trapped, then slip it free in one second.',
+          steps: [
+            'Tie a loop of string through a shirt buttonhole so both ends hang down evenly.',
+            'Pass one pencil through the loop and pull snugly to prove it cannot slide off.',
+            'Pull the center fold of the loop slightly through the buttonhole, stretching it wide enough for the pencil’s tip.',
+            'Thread the pencil straight through the expanded loop and tug cleanly—it pops right free!',
+          ],
+          secret: 'A looped tether tied by a girth hitch is topologically reversible once you enlarge the base bight wide enough for the rigid object to pass through.',
+        },
+        {
+          id: 26,
+          title: 'The Gravity-Defying Water Glass',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Smooth glass, water, and a stiff index card',
+          patter: 'Air weighs heavier than intuition—watch invisible glass hold the tide.',
+          summary: 'Invert a brim-full glass sealed only by a flat card and suspend every drop mid-air.',
+          steps: [
+            'Fill a straight-rimmed glass nearly brimming with cool water.',
+            'Lay a flat, crease-free postcard or index card cleanly over the entire rim.',
+            'Hold the card gently flat with one palm while inverting the glass swiftly upside-down.',
+            'Slowly peel your palm away—the card clings tight and not a single drop spills!',
+          ],
+          secret: 'Surface tension seals the wet rim while atmospheric air pushing upward across the flat card far outweighs the column of water inside.',
+        },
+        {
+          id: 27,
+          title: 'The Vanishing Water Cup',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Opaque paper cup + pinch of slush powder (sodium polyacrylate)',
+          patter: 'Pour water inside, turn your wrist, and listen—it vanished into silence.',
+          summary: 'Pour half a cup of water into an ordinary paper cup, flip it upside down, and nothing comes out.',
+          steps: [
+            'Pre-place one teaspoon of harmless slush powder dry inside the bottom of an opaque paper cup.',
+            'Pour a small splash of water cleanly into the cup in front of spectators.',
+            'Gesture poetically for five seconds while the powder quietly absorbs every drop into a hidden gel.',
+            'Flip the cup completely upside-down above your own head—completely empty!',
+          ],
+          secret: 'Sodium polyacrylate (found safely in stage magic shops and baby diapers) locks hundreds of times its weight in water into a silent, firm bottom gel.',
+        },
+        {
+          id: 28,
+          title: 'The Phantom Finger Illusion',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'None (your own two hands)',
+          patter: 'Stare straight through your hands into tomorrow—a third finger floats between them.',
+          summary: 'Touch both index tips together near your eyes to conjure a hovering floating digit.',
+          steps: [
+            'Hold both index fingers horizontally touching tip-to-tip about 8 inches in front of your nose.',
+            'Relax your gaze and focus strictly on a distant wall far behind your fingers.',
+            'A tiny phantom "floating finger" materializes suspended cleanly between both fingertips!',
+            'Pull your hands apart slightly by half an inch to make the phantom finger float entirely in mid-air.',
+          ],
+          secret: 'Binocular parallax causes each eye’s slightly offset view of your left and right fingers to overlap across the center of your visual field.',
+        },
+        {
+          id: 29,
+          title: 'The Knotted Silk Escape',
+          category: 'Optical & Parlour',
+          difficulty: 'Intermediate',
+          props: 'Long silk scarf or soft rope',
+          patter: 'Tie it tight as a vow—then breathe gently and watch it dissolve.',
+          summary: 'A seemingly solid knot wrapped around a cane or wrist melts away with one straight tug.',
+          steps: [
+            'Drape the scarf over your forearm or a cane and cross the ends like an ordinary overhand knot.',
+            'While drawing the knot snugly closed, grip one end sharply perpendicular while keeping the second end slack.',
+            'Pull the tense end straight away until the knot quietly flips into a hidden slip-loop (lark’s head).',
+            'Give one brisk snap outward—the entire knot unwinds instantaneously without loosening the ends!',
+          ],
+          secret: 'Tension transfers the twist from an overhand interlock onto a straight central core, creating a magician’s slip knot that slides cleanly off.',
+        },
+        {
+          id: 30,
+          title: 'The Balanced Coin on a Bill',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Crisp dollar bill + heavy quarter',
+          patter: 'Chaos steadies itself when both sides pull evenly.',
+          summary: 'Balance a coin effortlessly atop the paper-thin edge of a stretched currency bill.',
+          steps: [
+            'Fold a crisp paper bill cleanly in half across its width to create a sharp 90° V-shape.',
+            'Set the bill upright like a standing fence and gently balance a coin right on top of the V-crease.',
+            'Grip both outer ends lightly and slowly pull the bill straight out completely flat.',
+            'The heavy coin rotates itself straight upright and stays mysteriously balanced on the paper knife-edge!',
+          ],
+          secret: 'As the crease slowly widens beneath it, the coin’s center of gravity automatically settles directly over the straightening ridge, locking into delicate equilibrium.',
+        },
+      ];
+
+      /**
+       * Filters the 30-trick vault by category and optional case-insensitive search query.
+       */
+      function filterTricks(list, category = 'All', query = '') {
+        const needle = String(query || '').trim().toLowerCase();
+        return list.filter((trick) => {
+          const matchesCat = category === 'All' || trick.category === category;
+          if (!matchesCat) return false;
+          if (!needle) return true;
+          const haystack = [
+            trick.title,
+            trick.category,
+            trick.difficulty,
+            trick.props,
+            trick.summary,
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(needle);
+        });
+      }
+      /* @PURE_LOGIC_END */
+
+      /* =====================================================================
+         1. WEB AUDIO API STAGE SOUND EFFECTS
+         ===================================================================== */
+      class ParlourAudio {
+        constructor() {
+          this.ctx = null;
+          this.enabled = false;
+        }
+
+        ensureContext() {
+          if (this.ctx) return true;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          return true;
+        }
+
+        async toggle() {
+          if (!this.ensureContext()) return false;
+          if (this.ctx.state === 'suspended') await this.ctx.resume();
+          this.enabled = !this.enabled;
+          if (this.enabled) {
+            this.playRevealChime();
+          }
+          return this.enabled;
+        }
+
+        playCardFlip() {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.08);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+
+        playCupTap() {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(170, now + 0.075);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+
+        playTick(freq = 440) {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+
+        playRevealChime() {
+          if (!this.enabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          [392.0, 493.88, 587.33, 783.99, 987.77].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const start = now + idx * 0.06;
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.09, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.15);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + 1.2);
+          });
+        }
+      }
+
+      const audio = new ParlourAudio();
+
+      /* =====================================================================
+         2. MOUSE-FOLLOWING STAGE SPOTLIGHT & ON-DEMAND GOLDEN SPARK BURST
+         ===================================================================== */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.addEventListener(
+        'pointermove',
+        (event) => {
+          document.documentElement.style.setProperty('--spot-x', `${event.clientX}px`);
+          document.documentElement.style.setProperty('--spot-y', `${event.clientY}px`);
+        },
+        { passive: true }
+      );
+
+      const sparkFX = (function createSparkCanvas() {
+        const canvas = document.getElementById('spark-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let particles = [];
+        let rafId = null;
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function frame() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = particles.length - 1; i >= 0; i -= 1) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.96;
+            p.vy = p.vy * 0.96 + 0.08;
+            p.life -= p.decay;
+            if (p.life <= 0.01) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (particles.length > 0) {
+            rafId = requestAnimationFrame(frame);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function burst(element) {
+          if (prefersReducedMotion || !ctx) return;
+          const rect = element ? element.getBoundingClientRect() : null;
+          const ox = rect ? rect.left + rect.width / 2 : width / 2;
+          const oy = rect ? rect.top + rect.height / 2 : height / 2;
+          const colors = ['#fff5c8', '#f2d982', '#d4af37', '#ff9fa8'];
+
+          for (let i = 0; i < 48; i += 1) {
+            const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.3;
+            const speed = 2.6 + Math.random() * 5.2;
+            particles.push({
+              x: ox,
+              y: oy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.4,
+              size: 1.8 + Math.random() * 2.8,
+              color: colors[i % colors.length],
+              life: 0.95 + Math.random() * 0.2,
+              decay: 0.016 + Math.random() * 0.014,
+            });
+          }
+          if (rafId === null) rafId = requestAnimationFrame(frame);
+        }
+
+        return { burst };
+      })();
+
+      /* =====================================================================
+         3. AUDIO TOGGLE, TAB SWITCHING & "HOW IT WORKS?" SPOILERS
+         ===================================================================== */
+      const audioToggle = document.getElementById('audio-toggle');
+      const audioLabel = document.getElementById('audio-label');
+      const audioIcon = document.getElementById('audio-icon');
+
+      audioToggle.addEventListener('click', async () => {
+        const isOn = await audio.toggle();
+        audioToggle.setAttribute('aria-pressed', String(isOn));
+        audioToggle.setAttribute(
+          'aria-label',
+          isOn ? 'Mute stage sound effects' : 'Enable stage sound effects'
+        );
+        audioLabel.textContent = isOn ? 'Sound On' : 'Sound Off';
+        audioIcon.innerHTML = isOn
+          ? '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
+          : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      });
+
+      const tabs = Array.from(document.querySelectorAll('.stage-tab'));
+      const panels = Array.from(document.querySelectorAll('.trick-panel'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panels.forEach((p) => {
+            p.hidden = p.id !== targetId;
+          });
+          audio.playCardFlip();
+        });
+      });
+
+      // Spoiler toggles across the 4 live stage tricks (#dialog-secret-btn has its own handler)
+      document.querySelectorAll('.spoiler-toggle:not(#dialog-secret-btn)').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const boxId = btn.getAttribute('aria-controls');
+          const box = document.getElementById(boxId);
+          const nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(nextOpen));
+          btn.textContent = nextOpen ? 'Hide Secret' : 'How It Works?';
+          box.hidden = !nextOpen;
+
+          // If this is the Mystic Symbol Reader spoiler, softly highlight multiples of 9!
+          if (boxId === 'spoiler-symbols') {
+            document.querySelectorAll('.symbol-cell[data-mult9="true"]').forEach((cell) => {
+              cell.classList.toggle('spoiler-highlight', nextOpen);
+            });
+          }
+        });
+      });
+
+      /* =====================================================================
+         4. ACT I — THE MIND-READING NUMBER TRICK
+         ===================================================================== */
+      const mindStepsEl = document.getElementById('mind-steps');
+      const mindStepLabel = document.getElementById('mind-step-label');
+      const mindInstruction = document.getElementById('mind-instruction');
+      const mindHint = document.getElementById('mind-hint');
+      const envelopeWrap = document.getElementById('envelope-wrap');
+      const letterNumber = document.getElementById('letter-number');
+      const mindCountdown = document.getElementById('mind-countdown');
+      const mindNextBtn = document.getElementById('mind-next-btn');
+      const mindResetBtn = document.getElementById('mind-reset-btn');
+
+      let mindRunIndex = 0;
+      let mindScript = buildNumberTrickSteps(NUMBER_TRICK_CONSTANTS[mindRunIndex]);
+      let mindStepIndex = 0;
+      let mindTimerIds = [];
+      let mindRevealed = false;
+
+      function clearMindTimers() {
+        mindTimerIds.forEach((id) => clearTimeout(id));
+        mindTimerIds = [];
+      }
+
+      function renderMindState() {
+        mindStepsEl.innerHTML = '';
+        for (let i = 0; i < mindScript.steps.length; i += 1) {
+          const node = document.createElement('span');
+          node.className = 'step-node tabular-nums';
+          if (i < mindStepIndex) node.classList.add('done');
+          else if (i === mindStepIndex) node.classList.add('active');
+          node.textContent = String(i + 1);
+          mindStepsEl.appendChild(node);
+        }
+
+        const current = mindScript.steps[mindStepIndex];
+        mindStepLabel.textContent = current.label;
+        mindInstruction.textContent = current.title;
+        mindHint.textContent = current.hint;
+
+        if (mindRevealed) {
+          mindNextBtn.textContent = 'Play Again';
+          mindNextBtn.disabled = false;
+        } else if (mindStepIndex === mindScript.steps.length - 1) {
+          mindNextBtn.textContent = 'Read My Mind';
+          mindNextBtn.disabled = false;
+        } else {
+          mindNextBtn.textContent = 'Next Step';
+          mindNextBtn.disabled = false;
+        }
+      }
+
+      function resetMindTrick() {
+        clearMindTimers();
+        mindRunIndex = (mindRunIndex + 1) % NUMBER_TRICK_CONSTANTS.length;
+        mindScript = buildNumberTrickSteps(NUMBER_TRICK_CONSTANTS[mindRunIndex]);
+        mindStepIndex = 0;
+        mindRevealed = false;
+        envelopeWrap.classList.remove('revealed', 'thinking');
+        letterNumber.textContent = '?';
+        mindCountdown.textContent = '';
+        renderMindState();
+      }
+
+      mindNextBtn.addEventListener('click', () => {
+        if (mindRevealed) {
+          resetMindTrick();
+          audio.playCardFlip();
+          return;
+        }
+        if (mindStepIndex < mindScript.steps.length - 1) {
+          mindStepIndex += 1;
+          audio.playTick(360 + mindStepIndex * 45);
+          renderMindState();
+          return;
+        }
+
+        // Dramatic envelope reveal sequence
+        mindNextBtn.disabled = true;
+        envelopeWrap.classList.add('thinking');
+        const phrases = [
+          'Reading your mind…',
+          'Isolating the silent figure…',
+          'Breaking the crimson seal…',
+        ];
+        phrases.forEach((line, idx) => {
+          mindTimerIds.push(
+            setTimeout(() => {
+              mindCountdown.textContent = line;
+              audio.playTick(330 + idx * 90);
+            }, idx * 540)
+          );
+        });
+
+        mindTimerIds.push(
+          setTimeout(() => {
+            letterNumber.textContent = String(mindScript.answer);
+            envelopeWrap.classList.remove('thinking');
+            envelopeWrap.classList.add('revealed');
+            mindRevealed = true;
+            mindCountdown.textContent = `You are thinking of ${mindScript.answer}.`;
+            sparkFX.burst(envelopeWrap);
+            audio.playRevealChime();
+            renderMindState();
+          }, 1680)
+        );
+      });
+
+      mindResetBtn.addEventListener('click', () => {
+        resetMindTrick();
+        audio.playCardFlip();
+      });
+
+      renderMindState();
+
+      /* =====================================================================
+         5. ACT II — THE VANISHING CARD TRICK
+         ===================================================================== */
+      const cardsStage = document.getElementById('cards-stage');
+      const cardsStatus = document.getElementById('cards-status');
+      const cardsActionBtn = document.getElementById('cards-action-btn');
+      const cardsResetBtn = document.getElementById('cards-reset-btn');
+
+      const SUIT_META = {
+        spades: { glyph: '♠', red: false },
+        clubs: { glyph: '♣', red: false },
+        hearts: { glyph: '♥', red: true },
+        diamonds: { glyph: '♦', red: true },
+      };
+
+      let cardSetIndex = 0;
+      let cardPhase = 'initial'; // initial | animating | vanished
+      let cardTimers = [];
+
+      function createCardElement(card) {
+        const meta = SUIT_META[card.suit];
+        const el = document.createElement('div');
+        el.className = 'playing-card';
+        el.setAttribute('aria-label', `${card.rank} of ${card.suit}`);
+        el.innerHTML = `
+          <div class="card-face card-front ${meta.red ? 'red' : ''}">
+            <div class="card-corner">
+              <span class="card-rank">${card.rank}</span>
+              <span class="card-suit-sm">${meta.glyph}</span>
+            </div>
+            <div class="card-center" aria-hidden="true">${meta.glyph}</div>
+            <div class="card-corner bottom" aria-hidden="true">
+              <span class="card-rank">${card.rank}</span>
+              <span class="card-suit-sm">${meta.glyph}</span>
+            </div>
+          </div>
+          <div class="card-face card-back" aria-hidden="true"></div>
+        `;
+        return el;
+      }
+
+      function renderCards(list, startFaceDown = false) {
+        cardsStage.innerHTML = '';
+        list.forEach((card) => {
+          const el = createCardElement(card);
+          if (startFaceDown) el.classList.add('face-down');
+          cardsStage.appendChild(el);
+        });
+      }
+
+      function dealInitialCards() {
+        cardTimers.forEach((id) => clearTimeout(id));
+        cardTimers = [];
+        cardPhase = 'initial';
+        renderCards(CARD_TRICK_SETS[cardSetIndex].initial, false);
+        cardsStatus.textContent = 'Pick one card in your mind from the six below.';
+        cardsActionBtn.textContent = "I've Chosen";
+        cardsActionBtn.disabled = false;
+      }
+
+      cardsActionBtn.addEventListener('click', () => {
+        if (cardPhase === 'animating') return;
+        if (cardPhase === 'vanished') {
+          cardSetIndex = (cardSetIndex + 1) % CARD_TRICK_SETS.length;
+          dealInitialCards();
+          audio.playCardFlip();
+          return;
+        }
+
+        cardPhase = 'animating';
+        cardsActionBtn.disabled = true;
+        cardsStatus.textContent = 'Shuffling & vanishing your chosen card…';
+        audio.playCardFlip();
+
+        const currentCards = Array.from(cardsStage.querySelectorAll('.playing-card'));
+        currentCards.forEach((el, idx) => {
+          cardTimers.push(
+            setTimeout(() => {
+              el.classList.add('face-down');
+              audio.playCardFlip();
+            }, idx * 80)
+          );
+        });
+
+        cardTimers.push(
+          setTimeout(() => {
+            currentCards.forEach((el) => el.classList.add('shuffling'));
+          }, 560)
+        );
+
+        cardTimers.push(
+          setTimeout(() => {
+            const remaining = CARD_TRICK_SETS[cardSetIndex].remaining;
+            renderCards(remaining, true);
+            const newCards = Array.from(cardsStage.querySelectorAll('.playing-card'));
+            newCards.forEach((el, idx) => {
+              cardTimers.push(
+                setTimeout(() => {
+                  el.classList.remove('face-down');
+                  audio.playCardFlip();
+                }, 80 + idx * 110)
+              );
+            });
+
+            cardTimers.push(
+              setTimeout(() => {
+                cardPhase = 'vanished';
+                cardsStatus.textContent = 'Look closely… your card is completely gone!';
+                cardsActionBtn.textContent = 'Play Again';
+                cardsActionBtn.disabled = false;
+                sparkFX.burst(cardsStage);
+                audio.playRevealChime();
+              }, 700)
+            );
+          }, 1050)
+        );
+      });
+
+      cardsResetBtn.addEventListener('click', () => {
+        cardSetIndex = (cardSetIndex + 1) % CARD_TRICK_SETS.length;
+        dealInitialCards();
+        audio.playCardFlip();
+      });
+
+      dealInitialCards();
+
+      /* =====================================================================
+         6. ACT III — THE GOLDEN CUP & COIN SHUFFLE
+         ===================================================================== */
+      const cupsTable = document.getElementById('cups-table');
+      const coinToken = document.getElementById('coin-token');
+      const cupsMessage = document.getElementById('cups-message');
+      const cupsScore = document.getElementById('cups-score');
+      const cupsStartBtn = document.getElementById('cups-start-btn');
+      const speedButtons = Array.from(document.querySelectorAll('.speed-btn'));
+
+      const CUP_SVG = `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="cupGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7c5d14"/>
+              <stop offset="28%" stop-color="#f5df8e"/>
+              <stop offset="56%" stop-color="#d4af37"/>
+              <stop offset="86%" stop-color="#8b6918"/>
+              <stop offset="100%" stop-color="#5c430d"/>
+            </linearGradient>
+          </defs>
+          <path d="M28 16 C28 10, 92 10, 92 16 L104 108 L16 108 Z" fill="url(#cupGoldGrad)" stroke="#fff0b8" stroke-width="1"/>
+          <ellipse cx="60" cy="16" rx="32" ry="6" fill="#f7e7aa" opacity="0.88"/>
+          <rect x="12" y="103" width="96" height="9" rx="4.5" fill="url(#cupGoldGrad)" stroke="#fff0b8" stroke-width="0.9"/>
+          <path d="M24 64 Q60 72 96 64" stroke="#5e0b15" stroke-width="3.2" fill="none" opacity="0.72"/>
+          <path d="M22 72 Q60 80 98 72" stroke="#f7e7aa" stroke-width="1.2" fill="none" opacity="0.65"/>
+        </svg>
+      `;
+
+      let cupDifficulty = 'magician';
+      let cupPositions = [0, 1, 2]; // cupPositions[cupId] = visual slot (0, 1, 2)
+      let coinCupId = 1;
+      let cupsState = 'idle'; // idle | shuffling | guessing | resolved
+      let cupWins = 0;
+      let cupStreak = 0;
+      const cupEls = [];
+
+      function slotOffsetPx(slot) {
+        const tableWidth = cupsTable.clientWidth || 640;
+        const spread = Math.min(188, Math.max(106, tableWidth * 0.285));
+        return (slot - 1) * spread;
+      }
+
+      function applyCupTransforms(durationMs = 420) {
+        cupEls.forEach((btn, cupId) => {
+          btn.style.transitionDuration = `${durationMs}ms`;
+          btn.style.transform = `translateX(${slotOffsetPx(cupPositions[cupId])}px)`;
+          btn.querySelector('.cup-slot-label').textContent = `Cup ${cupPositions[cupId] + 1}`;
+        });
+        coinToken.style.transform = `translateX(${slotOffsetPx(cupPositions[coinCupId])}px)`;
+      }
+
+      function updateCupScore() {
+        cupsScore.innerHTML = `Wins: <strong>${cupWins}</strong> · Streak: <strong>${cupStreak}</strong>`;
+      }
+
+      function buildCups() {
+        for (let cupId = 0; cupId < 3; cupId += 1) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cup-slot';
+          btn.disabled = true;
+          btn.setAttribute('data-cup-id', String(cupId));
+          btn.setAttribute('aria-label', `Choose Cup ${cupId + 1}`);
+          btn.innerHTML = `
+            <div class="cup-body">${CUP_SVG}</div>
+            <span class="cup-slot-label">Cup ${cupId + 1}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            if (cupsState !== 'guessing') return;
+            resolveCupGuess(cupId);
+          });
+
+          cupsTable.appendChild(btn);
+          cupEls.push(btn);
+        }
+        applyCupTransforms(0);
+      }
+
+      window.addEventListener('resize', () => applyCupTransforms(0));
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (cupsState === 'shuffling') return;
+          cupDifficulty = btn.getAttribute('data-speed');
+          speedButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          audio.playTick(480);
+        });
+      });
+
+      function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function runCupShuffle() {
+        if (cupsState === 'shuffling') return;
+        const cfg = CUP_DIFFICULTIES[cupDifficulty];
+        cupsState = 'shuffling';
+        cupsStartBtn.disabled = true;
+        cupEls.forEach((el) => {
+          el.classList.remove('lifted');
+          el.disabled = true;
+        });
+
+        // Pick a fresh hiding cup & show coin beneath it
+        coinCupId = Math.floor(Math.random() * 3);
+        coinToken.style.opacity = '1';
+        applyCupTransforms(220);
+
+        cupsMessage.textContent = 'Keep your eye on the golden sovereign…';
+        cupEls[coinCupId].classList.add('lifted');
+        audio.playTick(580);
+        await wait(900);
+
+        // Drop cup over coin and hide coin during shuffle
+        cupEls[coinCupId].classList.remove('lifted');
+        audio.playCupTap();
+        await wait(380);
+        coinToken.style.opacity = '0';
+
+        cupsMessage.textContent = `Shuffling at ${cfg.label}…`;
+        const plan = generateSwapPlan(cfg.swaps);
+
+        for (const [slotA, slotB] of plan) {
+          const cupA = cupPositions.indexOf(slotA);
+          const cupB = cupPositions.indexOf(slotB);
+          cupPositions[cupA] = slotB;
+          cupPositions[cupB] = slotA;
+          applyCupTransforms(cfg.durationMs);
+          audio.playCupTap();
+          await wait(cfg.durationMs + cfg.pauseMs);
+        }
+
+        cupsState = 'guessing';
+        cupsMessage.textContent = 'Which cup hides the coin? Make your choice!';
+        cupEls.forEach((btn, cupId) => {
+          btn.disabled = false;
+          btn.setAttribute('aria-label', `Lift Cup ${cupPositions[cupId] + 1}`);
+        });
+      }
+
+      function resolveCupGuess(guessedCupId) {
+        cupsState = 'resolved';
+        cupEls.forEach((el) => {
+          el.disabled = true;
+        });
+        coinToken.style.opacity = '1';
+        applyCupTransforms(0);
+        cupEls[guessedCupId].classList.add('lifted');
+
+        if (guessedCupId === coinCupId) {
+          cupWins += 1;
+          cupStreak += 1;
+          cupsMessage.textContent = 'Bravo! Sharp eyes—you caught the sovereign.';
+          sparkFX.burst(cupEls[guessedCupId]);
+          audio.playRevealChime();
+        } else {
+          cupStreak = 0;
+          cupEls[coinCupId].classList.add('lifted');
+          cupsMessage.textContent = `Foiled! It rested under Cup ${cupPositions[coinCupId] + 1}.`;
+          audio.playCupTap();
+        }
+
+        updateCupScore();
+        cupsStartBtn.textContent = 'Shuffle Again';
+        cupsStartBtn.disabled = false;
+      }
+
+      cupsStartBtn.addEventListener('click', runCupShuffle);
+      buildCups();
+      updateCupScore();
+
+      /* =====================================================================
+         7. ACT IV — THE MYSTIC SYMBOL READER
+         ===================================================================== */
+      const symbolGrid = document.getElementById('symbol-grid');
+      const crystalOrb = document.getElementById('crystal-orb');
+      const crystalSymbol = document.getElementById('crystal-symbol');
+      const crystalLabel = document.getElementById('crystal-label');
+      const symbolRevealBtn = document.getElementById('symbol-reveal-btn');
+      const symbolRefreshBtn = document.getElementById('symbol-refresh-btn');
+
+      let currentChart = null;
+      let symbolRevealTimer = null;
+
+      function renderSymbolChart() {
+        clearTimeout(symbolRevealTimer);
+        currentChart = generateSymbolChart();
+        symbolGrid.innerHTML = '';
+        const spoilerOpen =
+          document.querySelector('[aria-controls="spoiler-symbols"]')?.getAttribute('aria-expanded') ===
+          'true';
+
+        currentChart.cells.forEach((cell) => {
+          const item = document.createElement('div');
+          item.className = 'symbol-cell';
+          item.setAttribute('data-mult9', String(cell.isMultipleOfNine));
+          if (spoilerOpen && cell.isMultipleOfNine) {
+            item.classList.add('spoiler-highlight');
+          }
+          item.innerHTML = `
+            <span class="symbol-num tabular-nums">${cell.number}</span>
+            <span class="symbol-glyph" aria-hidden="true">${cell.glyph}</span>
+          `;
+          item.setAttribute('title', `${cell.number}: ${cell.name}`);
+          symbolGrid.appendChild(item);
+        });
+
+        crystalOrb.classList.remove('reading', 'revealed');
+        crystalSymbol.className = 'crystal-symbol placeholder';
+        crystalSymbol.textContent = '✦';
+        crystalSymbol.setAttribute('aria-label', 'Crystal ball awaiting reveal');
+        crystalLabel.textContent = 'Focus quietly on your symbol…';
+        symbolRevealBtn.disabled = false;
+      }
+
+      symbolRevealBtn.addEventListener('click', () => {
+        if (!currentChart) return;
+        symbolRevealBtn.disabled = true;
+        crystalOrb.classList.remove('revealed');
+        crystalOrb.classList.add('reading');
+        crystalLabel.textContent = 'Gazing through the mist…';
+        audio.playTick(420);
+
+        symbolRevealTimer = setTimeout(() => {
+          crystalOrb.classList.remove('reading');
+          crystalOrb.classList.add('revealed');
+          crystalSymbol.className = 'crystal-symbol';
+          crystalSymbol.textContent = currentChart.secretSymbol.glyph;
+          crystalSymbol.setAttribute(
+            'aria-label',
+            `Revealed symbol: ${currentChart.secretSymbol.name}`
+          );
+          crystalLabel.textContent = `You focused on: ${currentChart.secretSymbol.name}`;
+          sparkFX.burst(crystalOrb);
+          audio.playRevealChime();
+          symbolRevealBtn.disabled = false;
+        }, 900);
+      });
+
+      symbolRefreshBtn.addEventListener('click', () => {
+        renderSymbolChart();
+        audio.playCardFlip();
+      });
+
+      renderSymbolChart();
+
+      /* =====================================================================
+         8. THE GRAND VAULT — 30 MORE MAGIC TRICKS (Filter, Search, Modal, Progress)
+         ===================================================================== */
+      const VAULT_STORAGE_KEY = 'parlour_learned_tricks_v1';
+      const vaultGrid = document.getElementById('vault-grid');
+      const vaultSearch = document.getElementById('vault-search');
+      const vaultFilters = document.getElementById('vault-filters');
+      const vaultProgress = document.getElementById('vault-progress');
+      const vaultRandomBtn = document.getElementById('vault-random-btn');
+
+      const vaultDialog = document.getElementById('vault-dialog');
+      const dialogKicker = document.getElementById('dialog-kicker');
+      const dialogTitle = document.getElementById('dialog-title');
+      const dialogPatter = document.getElementById('dialog-patter');
+      const dialogProps = document.getElementById('dialog-props');
+      const dialogSteps = document.getElementById('dialog-steps');
+      const dialogSecretBtn = document.getElementById('dialog-secret-btn');
+      const dialogSecretBox = document.getElementById('dialog-secret-box');
+      const dialogLearnBtn = document.getElementById('dialog-learn-btn');
+      const dialogCloseBtn = document.getElementById('dialog-close-btn');
+      const dialogDoneBtn = document.getElementById('dialog-done-btn');
+
+      let activeVaultCategory = 'All';
+      let activeVaultQuery = '';
+      let activeDialogTrickId = null;
+
+      function loadLearnedIds() {
+        try {
+          const raw = localStorage.getItem(VAULT_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      const learnedTrickIds = loadLearnedIds();
+
+      function saveLearnedIds() {
+        try {
+          localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(Array.from(learnedTrickIds)));
+        } catch {
+          // Ignore storage quota / privacy restrictions
+        }
+      }
+
+      function updateVaultProgress() {
+        vaultProgress.innerHTML = `Learned: <strong>${learnedTrickIds.size}</strong> of ${MORE_TRICKS.length}`;
+      }
+
+      function updateDialogLearnButton() {
+        if (activeDialogTrickId === null) return;
+        const learned = learnedTrickIds.has(activeDialogTrickId);
+        dialogLearnBtn.textContent = learned ? 'Learned ✓ (Undo)' : 'Mark as Learned';
+      }
+
+      function openVaultDialog(trick) {
+        activeDialogTrickId = trick.id;
+        dialogKicker.textContent = `#${trick.id} · ${trick.category} · ${trick.difficulty}`;
+        dialogTitle.textContent = trick.title;
+        dialogPatter.textContent = `“${trick.patter}”`;
+        dialogProps.textContent = trick.props;
+
+        dialogSteps.innerHTML = '';
+        trick.steps.forEach((step, idx) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="dialog-step-num tabular-nums">${idx + 1}.</span><span>${step}</span>`;
+          dialogSteps.appendChild(li);
+        });
+
+        dialogSecretBtn.setAttribute('aria-expanded', 'false');
+        dialogSecretBtn.textContent = 'Reveal the Secret';
+        dialogSecretBox.hidden = true;
+        dialogSecretBox.textContent = trick.secret;
+        updateDialogLearnButton();
+
+        if (typeof vaultDialog.showModal === 'function') {
+          vaultDialog.showModal();
+        } else {
+          vaultDialog.setAttribute('open', '');
+        }
+        audio.playCardFlip();
+      }
+
+      function closeVaultDialog() {
+        if (typeof vaultDialog.close === 'function' && vaultDialog.open) {
+          vaultDialog.close();
+        } else {
+          vaultDialog.removeAttribute('open');
+        }
+      }
+
+      function renderVaultGrid() {
+        const filtered = filterTricks(MORE_TRICKS, activeVaultCategory, activeVaultQuery);
+        vaultGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'vault-empty';
+          empty.textContent = 'No tricks match that search yet. Try clearing your filter or searching another prop.';
+          vaultGrid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((trick) => {
+          const isLearned = learnedTrickIds.has(trick.id);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `trick-card${isLearned ? ' learned' : ''}`;
+          card.setAttribute('data-trick-id', String(trick.id));
+          card.setAttribute('aria-label', `Open ${trick.title} (${trick.category}, ${trick.difficulty})`);
+
+          card.innerHTML = `
+            <div class="trick-card-meta">
+              <span class="trick-card-cat">${trick.category} · ${trick.difficulty}</span>
+              <span class="trick-card-learned">${isLearned ? 'Learned ✓' : `#${trick.id}`}</span>
+            </div>
+            <h3 class="trick-card-title">${trick.title}</h3>
+            <p class="trick-card-summary">${trick.summary}</p>
+            <div class="trick-card-footer">
+              <span>${trick.props.split('+')[0].trim()}</span>
+              <span class="trick-card-action">Read Trick →</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openVaultDialog(trick));
+          vaultGrid.appendChild(card);
+        });
+      }
+
+      vaultFilters.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeVaultCategory = btn.getAttribute('data-category');
+          vaultFilters.querySelectorAll('.filter-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          audio.playTick(460);
+          renderVaultGrid();
+        });
+      });
+
+      vaultSearch.addEventListener('input', () => {
+        activeVaultQuery = vaultSearch.value;
+        renderVaultGrid();
+      });
+
+      vaultRandomBtn.addEventListener('click', () => {
+        const pick = MORE_TRICKS[Math.floor(Math.random() * MORE_TRICKS.length)];
+        openVaultDialog(pick);
+        sparkFX.burst(vaultRandomBtn);
+      });
+
+      dialogSecretBtn.addEventListener('click', () => {
+        const nextOpen = dialogSecretBtn.getAttribute('aria-expanded') !== 'true';
+        dialogSecretBtn.setAttribute('aria-expanded', String(nextOpen));
+        dialogSecretBtn.textContent = nextOpen ? 'Hide Secret' : 'Reveal the Secret';
+        dialogSecretBox.hidden = !nextOpen;
+        if (nextOpen) {
+          audio.playRevealChime();
+          sparkFX.burst(dialogSecretBtn);
+        }
+      });
+
+      dialogLearnBtn.addEventListener('click', () => {
+        if (activeDialogTrickId === null) return;
+        if (learnedTrickIds.has(activeDialogTrickId)) {
+          learnedTrickIds.delete(activeDialogTrickId);
+        } else {
+          learnedTrickIds.add(activeDialogTrickId);
+          audio.playTick(620);
+          sparkFX.burst(dialogLearnBtn);
+        }
+        saveLearnedIds();
+        updateDialogLearnButton();
+        updateVaultProgress();
+        renderVaultGrid();
+      });
+
+      dialogCloseBtn.addEventListener('click', closeVaultDialog);
+      dialogDoneBtn.addEventListener('click', closeVaultDialog);
+      vaultDialog.addEventListener('click', (event) => {
+        if (event.target === vaultDialog) closeVaultDialog();
+      });
+
+      updateVaultProgress();
+      renderVaultGrid();
+    </script>
+  </body>
+</html>
