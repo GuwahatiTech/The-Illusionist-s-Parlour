@@ -115,7 +115,7 @@ test('generateSymbolChart places the exact same secret symbol on every multiple 
   }
 });
 
-test('MORE_TRICKS contains 30 unique tricks evenly spread across 5 categories', () => {
+test('MORE_TRICKS contains 130 unique tricks evenly spread across 5 categories with 100 new Beginner tricks', () => {
   const list = Array.from(MORE_TRICKS) as Array<{
     id: number;
     title: string;
@@ -127,35 +127,45 @@ test('MORE_TRICKS contains 30 unique tricks evenly spread across 5 categories', 
     steps: ArrayLike<string>;
     secret: string;
   }>;
-  assert.equal(list.length, 30);
+  assert.equal(list.length, 130);
 
   const ids = new Set(list.map((t) => t.id));
   const titles = new Set(list.map((t) => t.title));
-  assert.equal(ids.size, 30);
-  assert.equal(titles.size, 30);
+  assert.equal(ids.size, 130);
+  assert.equal(titles.size, 130);
 
   const counts = new Map<string, number>();
+  let beginnerCount = 0;
   for (const trick of list) {
     counts.set(trick.category, (counts.get(trick.category) || 0) + 1);
-    assert.ok(trick.props.length > 3);
-    assert.ok(trick.patter.length > 10);
-    assert.ok(trick.summary.length > 15);
-    assert.ok(Array.from(trick.steps).length >= 3);
-    assert.ok(trick.secret.length > 20);
+    if (trick.difficulty === 'Beginner') beginnerCount += 1;
+    if (trick.id >= 31) {
+      assert.equal(trick.difficulty, 'Beginner', `Trick #${trick.id} should be Beginner`);
+    }
+    assert.ok(trick.props.length > 3, `Props too short for #${trick.id}`);
+    assert.ok(trick.patter.length > 10, `Patter too short for #${trick.id}`);
+    assert.ok(trick.summary.length > 15, `Summary too short for #${trick.id}`);
+    assert.ok(Array.from(trick.steps).length >= 3, `Need >=3 steps for #${trick.id}`);
+    assert.ok(trick.secret.length > 20, `Secret too short for #${trick.id}`);
   }
 
-  assert.equal(counts.get('Cards'), 6);
-  assert.equal(counts.get('Coins & Everyday'), 6);
-  assert.equal(counts.get('Mind Reading'), 6);
-  assert.equal(counts.get('Math Magic'), 6);
-  assert.equal(counts.get('Optical & Parlour'), 6);
+  assert.equal(beginnerCount, 121);
+  assert.equal(counts.get('Cards'), 26);
+  assert.equal(counts.get('Coins & Everyday'), 26);
+  assert.equal(counts.get('Mind Reading'), 26);
+  assert.equal(counts.get('Math Magic'), 26);
+  assert.equal(counts.get('Optical & Parlour'), 26);
 });
 
-test('filterTricks filters accurately by category and case-insensitive search query', () => {
-  assert.equal(filterTricks(MORE_TRICKS, 'All', '').length, 30);
-  assert.equal(filterTricks(MORE_TRICKS, 'Cards', '').length, 6);
+test('filterTricks filters accurately by category, Beginner view, search query, and #number', () => {
+  assert.equal(filterTricks(MORE_TRICKS, 'All', '').length, 130);
+  assert.equal(filterTricks(MORE_TRICKS, 'Beginner', '').length, 121);
+  assert.equal(filterTricks(MORE_TRICKS, 'Cards', '').length, 26);
+  assert.equal(filterTricks(MORE_TRICKS, 'Cards', '', 'Beginner').length, 24);
   assert.equal(filterTricks(MORE_TRICKS, 'Math Magic', '1089').length, 1);
-  assert.equal(filterTricks(MORE_TRICKS, 'All', 'coin').length >= 3, true);
+  assert.equal(filterTricks(MORE_TRICKS, 'All', '#100').length, 1);
+  assert.equal(filterTricks(MORE_TRICKS, 'All', '130').length, 1);
+  assert.equal(filterTricks(MORE_TRICKS, 'All', 'coin').length >= 6, true);
   assert.equal(filterTricks(MORE_TRICKS, 'Cards', 'elephant').length, 0);
 });
 
@@ -182,5 +192,136 @@ test('vault math illusions (#17 Birthday, #19 1089, #24 Calendar Cross) hold ide
   // #24: Calendar 2x2 cross diagonal difference
   for (let d = 1; d <= 20; d += 1) {
     assert.equal((d + 1) * (d + 7) - d * (d + 8), 7);
+  }
+});
+
+test('new easy card & math tricks (#35, #42, #45, #46, #81, #84, #88, #91, #98, #99, #100, #103, #106, #110) hold mathematically', () => {
+  // #35: Automatic Four-Ace Rise
+  const piles = [
+    ['x1', 'x2', 'x3', 'x4', 'x5', 'x6'],
+    ['y1', 'y2', 'y3', 'y4', 'y5', 'y6'],
+    ['z1', 'z2', 'z3', 'z4', 'z5', 'z6'],
+    ['A1', 'A2', 'A3', 'A4', 'w1', 'w2'],
+  ];
+  for (let i = 0; i < 4; i += 1) {
+    for (let k = 0; k < 3; k += 1) {
+      piles[i].push(piles[i].shift()!);
+    }
+    for (let j = 0; j < 4; j += 1) {
+      if (j === i) continue;
+      piles[j].unshift(piles[i].shift()!);
+    }
+  }
+  assert.deepEqual(
+    piles.map((p) => p[0]).sort(),
+    ['A1', 'A2', 'A3', 'A4']
+  );
+
+  // #42: Gilbreath Color Pair
+  const alternating = Array.from({ length: 20 }, (_, i) => (i % 2 === 0 ? 'R' : 'B'));
+  for (let k = 1; k < 20; k += 1) {
+    const pileA = alternating.slice(0, k).reverse();
+    const pileB = alternating.slice(k);
+    const pairs = Math.min(pileA.length, pileB.length);
+    for (let i = 0; i < pairs; i += 1) {
+      assert.notEqual(pileA[i], pileB[i], `Gilbreath failed at k=${k}, i=${i}`);
+    }
+  }
+
+  // #45: Automatic 3x3 Spell always reveals chosen card at position 5 (index 4)
+  for (const rankLen of [3, 4, 5]) {
+    for (const suitLen of [5, 6, 8]) {
+      let deck = ['x1', 'x2', 'TARGET', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9'];
+      for (const letters of [rankLen, 2, suitLen]) {
+        const dealt = deck.slice(0, letters).reverse();
+        const rest = deck.slice(letters);
+        deck = rest.concat(dealt);
+      }
+      assert.equal(deck[4], 'TARGET', `Spell failed for rank=${rankLen}, suit=${suitLen}`);
+    }
+  }
+
+  // #46: Blindfold 10-Card Equalizer
+  for (let mask = 0; mask < 1024; mask += 17) {
+    const bits = Array.from({ length: 10 }, (_, i) => (mask >> i) & 1);
+    if (bits.reduce((a, b) => a + b, 0) !== 4) continue;
+    const top4FlippedFaceUp = bits.slice(0, 4).filter((b) => b === 0).length;
+    const restFaceUp = bits.slice(4).filter((b) => b === 1).length;
+    assert.equal(top4FlippedFaceUp, restFaceUp);
+  }
+
+  // #81: Shoe Size & Age (2026)
+  for (const s of [6, 9, 12, 15]) {
+    for (const birth of [1975, 1990, 2005, 2012]) {
+      assert.equal((s * 5 + 50) * 20 + 1026 - birth, s * 100 + (2026 - birth));
+    }
+  }
+
+  // #84: 3-Dice Stack hidden sum
+  for (let top = 1; top <= 6; top += 1) {
+    assert.equal(3 * 7 - top, 21 - top);
+  }
+
+  // #88: Binary Magic Cards (1..31)
+  for (let n = 1; n <= 31; n += 1) {
+    let sum = 0;
+    for (let bit = 0; bit < 5; bit += 1) {
+      if ((n & (1 << bit)) !== 0) sum += 1 << bit;
+    }
+    assert.equal(sum, n);
+  }
+
+  // #91: Always-37 Miracle
+  for (let d = 1; d <= 9; d += 1) {
+    assert.equal((111 * d) / (3 * d), 37);
+  }
+
+  // #98: Drop-the-Zero Mind-Read
+  for (const x of [1, 7, 14, 42, 125]) {
+    const res = (x * 5 + 5) * 2;
+    assert.equal(Number(String(res).slice(0, -1)) - 1, x);
+  }
+
+  // #99: Classic Birthday Year Read (2026)
+  for (let n = 1; n <= 9; n += 1) {
+    for (const birth of [1964, 1988, 2001, 2018]) {
+      assert.equal((n * 2 + 5) * 50 + 1776 - birth, n * 100 + (2026 - birth));
+    }
+  }
+
+  // #100: Kaprekar 6174 (sample sweep across valid 4-digit numbers)
+  for (let n = 1000; n <= 9999; n += 37) {
+    const digits = String(n).split('');
+    if (new Set(digits).size < 2) continue;
+    let cur = n;
+    let steps = 0;
+    while (cur !== 6174 && steps <= 7) {
+      const s = String(cur).padStart(4, '0').split('');
+      const desc = Number([...s].sort((a, b) => b.localeCompare(a)).join(''));
+      const asc = Number([...s].sort((a, b) => a.localeCompare(b)).join(''));
+      cur = desc - asc;
+      steps += 1;
+    }
+    assert.equal(cur, 6174, `Kaprekar failed for ${n}`);
+    assert.ok(steps <= 7);
+  }
+
+  // #103: 12345679 * 9d
+  for (let d = 1; d <= 9; d += 1) {
+    assert.equal(12345679 * 9 * d, Number(String(d).repeat(9)));
+  }
+
+  // #106: Fast Multiply by 99
+  for (let n = 10; n <= 99; n += 1) {
+    assert.equal((n - 1) * 100 + (100 - n), n * 99);
+  }
+
+  // #110: Instant Multiply Near 100
+  for (let a = 90; a <= 99; a += 1) {
+    for (let b = 90; b <= 99; b += 1) {
+      const x = 100 - a;
+      const y = 100 - b;
+      assert.equal((a - y) * 100 + x * y, a * b);
+    }
   }
 });

@@ -1450,6 +1450,30 @@
         color: var(--ivory-muted);
       }
 
+      .vault-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem 1rem;
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.16);
+      }
+
+      .vault-pagination[hidden] {
+        display: none;
+      }
+
+      .vault-showing {
+        font-size: 0.86rem;
+        color: var(--ivory-muted);
+      }
+
+      .vault-showing strong {
+        color: var(--gold-bright);
+      }
+
       /* Trick Detail Modal (<dialog>) */
       .vault-dialog {
         position: fixed;
@@ -1927,16 +1951,16 @@
         </div>
       </section>
       <!-- =================================================================
-           THE GRAND VAULT: 30 MORE MAGIC TRICKS & ILLUSIONS
+           THE GRAND VAULT: 130 MAGIC TRICKS ANYONE CAN DO
            ================================================================= -->
       <section class="vault-section" id="vault" aria-labelledby="vault-title">
         <header class="vault-header">
           <p class="hero-kicker">The Grand Vault · Complete Playbook</p>
-          <h2 id="vault-title" class="panel-title">30 More Magic Tricks to Master</h2>
+          <h2 id="vault-title" class="panel-title">130 Magic Tricks Anyone Can Do</h2>
           <p class="panel-intro">
-            Explore thirty authentic sleights, mentalism scripts, everyday
-            illusions, and math miracles. Filter by discipline, reveal each
-            secret when ready, and track the tricks you learn.
+            Start with 30 classic parlour illusions plus 100 easy, beginner-friendly
+            tricks that anyone can perform using everyday items or just your hands.
+            Filter by discipline, reveal each secret when ready, and track every trick you master.
           </p>
         </header>
 
@@ -1947,19 +1971,19 @@
                 <circle cx="11" cy="11" r="7"></circle>
                 <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
               </svg>
-              <label for="vault-search" class="sr-only">Search 30 magic tricks</label>
+              <label for="vault-search" class="sr-only">Search 130 magic tricks</label>
               <input
                 type="search"
                 id="vault-search"
                 class="vault-search"
-                placeholder="Search tricks, props, or secrets…"
+                placeholder="Search tricks, props, or #number…"
                 autocomplete="off"
               />
             </div>
 
             <div class="vault-meta-actions">
               <span class="vault-count tabular-nums" id="vault-progress">
-                Learned: <strong>0</strong> of 30
+                Learned: <strong>0</strong> of 130
               </span>
               <button type="button" class="btn-velvet" id="vault-random-btn">
                 Surprise Me
@@ -1968,17 +1992,24 @@
           </div>
 
           <div class="vault-filters" role="group" aria-label="Filter tricks by category" id="vault-filters">
-            <button type="button" class="filter-btn" data-category="All" aria-pressed="true">All (30)</button>
-            <button type="button" class="filter-btn" data-category="Cards" aria-pressed="false">Cards (6)</button>
-            <button type="button" class="filter-btn" data-category="Coins & Everyday" aria-pressed="false">Coins &amp; Everyday (6)</button>
-            <button type="button" class="filter-btn" data-category="Mind Reading" aria-pressed="false">Mind Reading (6)</button>
-            <button type="button" class="filter-btn" data-category="Math Magic" aria-pressed="false">Math Magic (6)</button>
-            <button type="button" class="filter-btn" data-category="Optical & Parlour" aria-pressed="false">Optical &amp; Parlour (6)</button>
+            <button type="button" class="filter-btn" data-category="All" aria-pressed="true">All (130)</button>
+            <button type="button" class="filter-btn" data-category="Beginner" aria-pressed="false">Easy Only (121)</button>
+            <button type="button" class="filter-btn" data-category="Cards" aria-pressed="false">Cards (26)</button>
+            <button type="button" class="filter-btn" data-category="Coins & Everyday" aria-pressed="false">Coins &amp; Everyday (26)</button>
+            <button type="button" class="filter-btn" data-category="Mind Reading" aria-pressed="false">Mind Reading (26)</button>
+            <button type="button" class="filter-btn" data-category="Math Magic" aria-pressed="false">Math Magic (26)</button>
+            <button type="button" class="filter-btn" data-category="Optical & Parlour" aria-pressed="false">Optical &amp; Parlour (26)</button>
           </div>
         </div>
 
         <div class="vault-grid" id="vault-grid" data-testid="vault-grid">
-          <!-- 30 trick cards rendered cleanly by JS -->
+          <!-- Trick cards rendered cleanly by JS -->
+        </div>
+
+        <div class="vault-pagination" id="vault-pagination" hidden>
+          <span class="vault-showing tabular-nums" id="vault-showing"></span>
+          <button type="button" class="btn-velvet" id="vault-more-btn">Show 24 More</button>
+          <button type="button" class="filter-btn" id="vault-all-btn">Show All</button>
         </div>
       </section>
     </main>
@@ -2717,18 +2748,1637 @@
           ],
           secret: 'As the crease slowly widens beneath it, the coin’s center of gravity automatically settles directly over the straightening ridge, locking into delicate equilibrium.',
         },
+        /* ---------- 100 EASY TRICKS ANYONE CAN DO (#31–#130) ---------- */
+        /* ---------- Cards: 20 Self-Working Tricks (#31–#50) ---------- */
+        {
+          id: 31,
+          title: 'The One-Way Back Finder',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Standard deck with non-symmetrical back pattern',
+          patter: 'Every card leaves a compass behind when it returns home.',
+          summary: 'Spot any spectator’s chosen card instantly from the backs alone—zero sleight of hand.',
+          steps: [
+            'Before starting, rotate every card in the deck so its slightly uneven back pattern faces the same direction (e.g., border mark or tiny flower pointing up).',
+            'Let a spectator pull any card out to inspect while you quietly turn the deck 180° in your hands.',
+            'Have them push their card straight back anywhere inside the deck and square it cleanly.',
+            'Spread the cards face-down and immediately pluck out the single card facing the opposite way!',
+          ],
+          secret: 'Because every back pattern in the pack points the same way, rotating the deck once guarantees the returned card is upside-down relative to all 51 others.',
+        },
+        {
+          id: 32,
+          title: 'The Bottom-Card Spy',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any borrowed deck of cards',
+          patter: 'I never look at your card—I just introduce it to a trusted neighbor.',
+          summary: 'Glance casually at the bottom card and instantly reveal whichever card they bury next to it.',
+          steps: [
+            'As you square the deck, take one quick, relaxed peek at the bottom card and remember it.',
+            'Ask a friend to lift about half the deck off the top, place it beside the bottom half, and look at the top card of the remaining pile (or pick any card).',
+            'Have them lay their card on top of the original bottom pile, then drop the half containing your spy card right on top of theirs.',
+            'Square up and casually spread the cards face-up—their card sits directly after your spy card every single time!',
+          ],
+          secret: 'Dropping the cut half onto their card places your memorized bottom card directly on top of theirs as an unmistakable signpost.',
+        },
+        {
+          id: 33,
+          title: 'The Upside-Down Deck Flip',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any deck of playing cards',
+          patter: 'One brave card always refuses to follow the crowd.',
+          summary: 'Watch a spectator’s chosen card turn itself completely face-up inside a face-down deck.',
+          steps: [
+            'Before starting, secretly flip just the very bottom card face-up underneath the pack so the deck still looks normal from above.',
+            'Ask a friend to pull out a card from the middle and show it around while you casually lower your hands and flip the entire deck over (the single face-down card now hides the flipped deck!).',
+            'Have them push their card face-down directly into the center of the deck without fanning it.',
+            'Flip the whole deck back over behind a dramatic snap (and subtly fix the bottom card)—spread the ribbon to reveal only their card facing up!',
+          ],
+          secret: 'Turning the pack upside-down secretly makes the spectator insert their card opposite every other card in the deck.',
+        },
+        {
+          id: 34,
+          title: 'The Red & Black Sense',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any deck sorted by color',
+          patter: 'Your fingertips can feel ink weight before your eyes ever see it.',
+          summary: 'Let a friend miraculously separate cards into red and black without looking once.',
+          steps: [
+            'Quietly arrange all 26 red cards on top and all 26 black cards underneath before presenting.',
+            'Ask your friend to slide off the top packet (say ~20 cards) and deal them face-down into a Red pile, claiming they feel the "warmth."',
+            'Have them deal cards from the bottom half into a Black pile until finished.',
+            'Turn both piles face-up with a flourish—every single card matches its color flawlessly!',
+          ],
+          secret: 'Separating red and black halves in advance turns pure calm confidence into an astonishing prediction illusion.',
+        },
+        {
+          id: 35,
+          title: 'The Automatic Four-Ace Rise',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Full deck with the 4 Aces on top',
+          patter: 'Aces never travel alone—they wait at the summit for their partners.',
+          summary: 'Cut the deck into four piles, shift cards randomly, and discover all four Aces rising to the top.',
+          steps: [
+            'Quietly stack all 4 Aces on top of the deck before calling your volunteer over.',
+            'Cut the deck into 4 roughly equal piles left-to-right, placing the original top packet (holding the 4 Aces) far right as Pile 4.',
+            'Pick up Pile 1: move 3 cards from top to bottom, then deal 1 card onto Pile 2, Pile 3, and Pile 4. Repeat the exact same move with Pile 2, then Pile 3.',
+            'Finally pick up Pile 4, send 3 top cards to its bottom, and deal 1 card onto each other pile—flip all four top cards to reveal all 4 Aces!',
+          ],
+          secret: 'Each earlier pile drops exactly one filler card onto Pile 4, burying the Aces three deep. When Pile 4 moves those 3 fillers to its bottom, the 4 Aces sit right on top ready to crown all four piles.',
+        },
+        {
+          id: 36,
+          title: 'The Two-King Sandwich',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Deck + 2 matching Kings',
+          patter: 'My royal guards never miss an intruder.',
+          summary: 'Two face-up Kings capture the spectator’s secret card squarely between them after a single cut.',
+          steps: [
+            'Place one King face-up on top of the face-down deck and the matching King face-up on the bottom.',
+            'Ask a friend to remember any chosen card, then place it face-down right on top of the upper King.',
+            'Give the entire deck one clean straight cut, dropping the bottom portion onto the top.',
+            'Spread the deck across the table—the two face-up Kings now trap their exact card right between them!',
+          ],
+          secret: 'Cutting the deck wraps the bottom King around the top, placing it directly against the spectator’s card opposite the other King.',
+        },
+        {
+          id: 37,
+          title: 'The Subtle Corner Crimp',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Standard deck of cards',
+          patter: 'Even after chaos, one card always whispers where it waits.',
+          summary: 'Put an invisible micro-bend on a single card corner so the deck practically cuts itself to it.',
+          steps: [
+            'While handling the deck, secretly put a tiny downward flex on the top-right corner of one card (or use it as a guide next to theirs).',
+            'Let your spectator place their card right on top of it and cut the deck once or twice freely.',
+            'Look casually at the side edge of the deck—the tiny bent corner creates an unmistakable hairline break.',
+            'Lift cleanly right at the gap and reveal their chosen card instantly!',
+          ],
+          secret: 'A gentle bend of just a millimeter is invisible face-on to spectators yet acts as a clear locator break from the side edge.',
+        },
+        {
+          id: 38,
+          title: 'The Soul-Mate Card Match',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any deck of cards',
+          patter: 'Every card in this pack shares one secret twin.',
+          summary: 'Find the matching color-and-rank twin of a freely chosen card after a simple glance.',
+          steps: [
+            'Remember the bottom card of the deck and its matching twin (e.g., if bottom is 7 of Hearts, its twin is 7 of Diamonds).',
+            'Let someone lift off a packet, look at their card, drop it onto the bottom half, and replace the top half.',
+            'Spread the deck to spot your bottom spy card sitting right on top of theirs—now you know their card’s exact twin.',
+            'Announce the twin dramatically and flip both cards face-up side by side!',
+          ],
+          secret: 'Using the bottom spy card reveals their exact card immediately, turning a simple key-card peek into a theatrical twin reveal.',
+        },
+        {
+          id: 39,
+          title: 'The Whispering Card Box',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Deck + its cardboard box',
+          patter: 'Cards keep talking even after the lid clicks shut.',
+          summary: 'Seal the entire deck inside its case and still announce the top card out loud.',
+          steps: [
+            'Ask a volunteer to choose a card and slide it right on top of the deck.',
+            'Slide the deck into the cardboard box facing the thumb cutout so you naturally glimpse the top card as it enters.',
+            'Shut the flap cleanly before anyone notices and hold the box up to your ear.',
+            'Dramatically spell out and reveal their exact card without ever reopening the case!',
+          ],
+          secret: 'A natural glance at the card as you slide the pack toward the box mouth gives you a spotless, effortless peek.',
+        },
+        {
+          id: 40,
+          title: 'The Easy Do-As-I-Do',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Two ordinary decks of cards',
+          patter: 'Mirror my every move—we are about to share one thought.',
+          summary: 'Both you and a friend secretly pick a card from swapped decks and pull out identical matches.',
+          steps: [
+            'Hand a friend one deck while you keep the other, asking them to shuffle freely and copy every move you make.',
+            'Secretly memorize the bottom card of your own deck, then trade decks with your friend.',
+            'Each of you pulls a random card, places it on top, cuts the deck, then swaps decks back.',
+            'Search your returned deck for the card right beneath your memorized spy card, while they magically reveal their card—both match!',
+          ],
+          secret: 'Knowing your original bottom card marks exactly where your friend placed their card when they cut it cleanly into the center.',
+        },
+        {
+          id: 41,
+          title: 'The 4×4 Column-Row Finder',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any 16 playing cards',
+          patter: 'Two tiny glances pin down one card out of sixteen.',
+          summary: 'Lay 16 cards in a square and instantly pinpoint their secret card in just two questions.',
+          steps: [
+            'Deal 16 cards face-up into a neat 4×4 square (4 rows of 4 cards) and ask a friend to secretly remember any one card.',
+            'Ask which vertical column holds their card. Scoop up all 4 columns cleanly, making sure their chosen column goes on top of the stack.',
+            'Deal the 16 cards face-up left-to-right into 4 fresh rows (so their old column fills all of Row 1!).',
+            'Ask which new column holds their card now—point instantly to Row 1 in that column!',
+          ],
+          secret: 'Placing their chosen column on top of the stack guarantees all 4 candidate cards land across Row 1 when redealt horizontally.',
+        },
+        {
+          id: 42,
+          title: 'The Gilbreath Color Pair',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: '20 cards (10 red, 10 black)',
+          patter: 'No matter how you divide fate, opposites always find each other.',
+          summary: 'Cut an alternating packet anywhere and watch every pair turn up one Red and one Black.',
+          steps: [
+            'Arrange 20 cards alternating Red, Black, Red, Black all the way through before starting.',
+            'Let your friend deal any number of cards one-by-one face-down into a second pile (say 7 or 11—any stop they like!).',
+            'Now lift the top card from Pile A and top card from Pile B together, flipping them side by side.',
+            'Keep pairing the tops of both piles until empty—every single pair is guaranteed 1 Red and 1 Black!',
+          ],
+          secret: 'Dealing reverses the order of Pile A. When paired against the unreversed Pile B, parity guarantees adjacent opposites match every single time—the famed Gilbreath Principle.',
+        },
+        {
+          id: 43,
+          title: 'The Piano Odd-Card Jump',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any 15 playing cards',
+          patter: 'Watch one lonely card slip silently across the table.',
+          summary: 'Deal neat pairs beside each hand—move one odd card left, snap, and watch it leap right.',
+          steps: [
+            'Deal 7 cards into their left pile (3 pairs plus 1 odd) and 8 cards into their right pile (4 neat pairs).',
+            'Ask them to move 1 single card visibly from their left pile onto their right pile, then tell both sides to recount into pairs.',
+            'Point out dramatically that the odd card vanished from the left pile (now 6 = even!) and jumped straight into the right pile (now 9 = odd!).',
+          ],
+          secret: 'Starting with 7 and 8 cards already looks nearly identical; moving one card changes 7/8 into 6/9—flipping which side is even and which side is odd instantaneously!',
+        },
+        {
+          id: 44,
+          title: 'The Flying Ace Toss',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Deck + 2 matching Aces',
+          patter: 'Hold the universe loosely—only royalty refuses to fall.',
+          summary: 'Toss an entire deck from hand to hand and catch only the two Aces cleanly between your fingers.',
+          steps: [
+            'Place one Ace on top of the deck and the second Ace on the very bottom.',
+            'Grip the deck lightly flatwise with your thumb pressing the top Ace and fingers supporting the bottom Ace.',
+            'Quickly slide/toss the entire deck sideways toward your other open palm (or a pillow).',
+            'Forty-eight cards fly safely across—only the two Aces stay magically pinned between your thumb and fingers!',
+          ],
+          secret: 'Human skin friction grips only the outer two cards touching your fingers, while smooth card-on-card slickness lets the entire center glide right out.',
+        },
+        {
+          id: 45,
+          title: 'The Automatic 3×3 Spell',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any 9 playing cards',
+          patter: 'Every letter you whisper guides your card straight to the fifth throne.',
+          summary: 'Spell any chosen card’s name, “OF,” its suit, and “MAGIC” to turn over their exact card.',
+          steps: [
+            'Deal 3 face-down piles of 3 cards each. Ask a friend to pick one pile, peek at its bottom card, and drop that pile straight on top of the other two.',
+            'Spell the card’s rank (e.g., S-E-V-E-N), dealing 1 card per letter into a pile, then drop the remaining cards right on top.',
+            'Repeat by spelling O-F (drop remaining cards on top), then the suit (e.g., H-E-A-R-T-S, drop remaining cards on top).',
+            'Finally spell M-A-G-I-C—turn over the fifth card on the "C" to reveal their exact chosen card!',
+          ],
+          secret: 'Because the card begins at position 3, dealing L letters and dropping 9−L on top always puts it at position 7. Spelling O-F shifts it to position 5, and every suit name (5–8 letters) returns it cleanly right back to position 5!',
+        },
+        {
+          id: 46,
+          title: 'The Blindfold 10-Card Equalizer',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any 10 cards (or full deck)',
+          patter: 'Chaos always balances itself in total darkness.',
+          summary: 'Count out 4 cards blindfolded, flip them over, and match the exact number of face-up cards in the remaining pile.',
+          steps: [
+            'Ask a friend to shuffle 10 cards thoroughly while secretly turning exactly 4 of them face-up and 6 face-down.',
+            'Close your eyes (or hold the pack behind your back) so you cannot possibly see a single face.',
+            'Count off the top 4 cards into a second small pile and flip that whole 4-card packet upside-down.',
+            'Open your eyes and count face-up cards in both piles—they match identically every single time!',
+          ],
+          secret: 'If your 4-card packet contains K face-up cards, the remaining pile holds 4−K face-up cards. Flipping the 4-card packet turns its 4−K face-down cards face-up, guaranteeing a flawless match!',
+        },
+        {
+          id: 47,
+          title: 'The Instant Pocket Card',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Deck + 1 duplicate card from a spare pack',
+          patter: 'Check your pockets—cards hate staying in tight crowds.',
+          summary: 'Make a spectator’s chosen card teleport out of the deck straight into your jacket pocket.',
+          steps: [
+            'Before performing, slip a duplicate Ace of Spades from a spare pack into your coat pocket, keeping the deck’s Ace of Spades tucked out of sight inside your card box.',
+            'Guide a friend into choosing the "Ace of Spades" using a casual key-card peek or classic force.',
+            'Place their Ace face-down on the table, wave your hands above the pack, and announce it has departed.',
+            'Slowly reach into your empty pocket and draw the Ace of Spades cleanly out into the light!',
+          ],
+          secret: 'Keeping one duplicate card ready in advance lets you turn a simple reveal into an impossible teleportation miracle.',
+        },
+        {
+          id: 48,
+          title: 'The Card-to-Lap Drop',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Seated table + any card',
+          patter: 'Blink once and the solid card slips straight through the oak.',
+          summary: 'Slide a single card flat across a table edge and drop it quietly into your lap while everyone stares up.',
+          steps: [
+            'Sit comfortably at a dining table holding a chosen card face-down near the front edge.',
+            'Tap it lightly with your wand/pen while drawing attention upward toward your eyes with a dramatic countdown.',
+            'As you slide your palm back off the near edge saying "Look empty!", let the card glide silently down into your lap.',
+            'Show both palms completely clean, reach underneath the table, and pull their card up from below!',
+          ],
+          secret: 'Lapping is the oldest seated parlor secret in magic—eyes always follow motion upward, ignoring the quiet drop at table edge.',
+        },
+        {
+          id: 49,
+          title: 'The Gravity-Cling Fan',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any 3–4 playing cards',
+          patter: 'Static magnetism keeps these cards glued to thin air.',
+          summary: 'Hover a small fan of cards cleanly against your open flat palm without dropping a single one.',
+          steps: [
+            'Press 3 cards overlapping like a neat fan squarely across your upright open palm.',
+            'Secretly extend your hidden index finger slightly behind the middle card from the rear side of the fan.',
+            'Pinch the hidden bottom edge softly between the fleshy base of your thumb and your curled lower knuckle.',
+            'Tilt your open palm gently downward—the cards cling impossibly flat as if levitating!',
+          ],
+          secret: 'A gentle hidden pinch between your thumb heel and lower knuckle holds lightweight cardboard cleanly from behind.',
+        },
+        {
+          id: 50,
+          title: 'The Always-Matching Top Card',
+          category: 'Cards',
+          difficulty: 'Beginner',
+          props: 'Any deck + sticky note',
+          patter: 'I signed this prediction before you even touched the deck.',
+          summary: 'Let a friend stop your riffle anywhere in the pack and land straight on your written prediction.',
+          steps: [
+            'Quietly peek at the very top card of the deck and write it clearly on a folded sticky note resting in plain sight.',
+            'Hold the deck face-down and slowly riffle your thumb down the outer edge, inviting a friend to call "Stop!" anywhere.',
+            'As you lift off the top chunk, keep your left fingers resting softly on the very top card so it slides silently onto the lower half.',
+            'Invite them to flip over the top card right where they stopped—and unfold your note to show a flawless match!',
+          ],
+          secret: 'Light fingertip friction holds back just the memorized top card during the separation, delivering it invisibly right to the spot they chose.',
+        },
+        /* ---------- Coins & Everyday: 20 Household Tricks (#51–#70) ---------- */
+        {
+          id: 51,
+          title: 'The Coin at the Elbow',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One quarter or large coin',
+          patter: 'Watch closely—gravity forgets which direction is down.',
+          summary: 'Pretend to drop a coin into your fist until it mysteriously vanishes straight into your collar.',
+          steps: [
+            'Stand sideways and place a quarter openly on your bent left elbow while cupping your right hand ready to scoop it.',
+            'Flick down twice for comedic rehearsal, intentionally letting it drop silently into your right hand both times.',
+            'On the third dramatic try, quietly slide your left fingertips up behind your neck and drop the coin right inside your shirt collar while pretending to catch air in your closed fist.',
+            'Open your empty fist slowly, shrug, and pull the missing coin straight off the back of your neck!',
+          ],
+          secret: 'Everyone tracks the big swooping hand going downward, completely missing the tiny coin slipping silently off the elbow behind your collar.',
+        },
+        {
+          id: 52,
+          title: 'The Table-Slide Coin Vanish',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One coin + wooden table',
+          patter: 'Every solid metal disc knows how to turn into wind.',
+          summary: 'Slap your palm flat over a coin, sweep it back toward the edge, and lift an empty hand.',
+          steps: [
+            'Rest a coin near the front edge of a dining table while seated right against it.',
+            'Rub the coin slowly in widening circles with your flat fingertips saying "It gets warm right before it goes."',
+            'On the third circle, calmly pull the coin cleanly backward off the table edge right into your lap while keeping your palm arched identically as though still holding it.',
+            'Lift your hand cleanly flat—completely gone! Reach beneath the table to bring it back!',
+          ],
+          secret: 'Keeping your hand cupped slightly after the coin slides into your lap convinces the brain the coin is still hiding underneath your palm.',
+        },
+        {
+          id: 53,
+          title: 'The Pencil Up the Nose',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One unsharpened wooden pencil',
+          patter: 'Doctors hate this one very dramatic shortcut.',
+          summary: 'Appear to push a full wooden pencil straight up your nostril while it glides behind your palm.',
+          steps: [
+            'Grip an unsharpened pencil horizontally in front of your mouth with your palm facing toward you.',
+            'Press the flat eraser end gently against the bottom of your nose, angled subtly upward.',
+            'Slide your cupped hand upward right along the bridge of your nose while calmly sliding the pencil straight downward behind your fingers toward your wrist.',
+            'Pause with a startled expression, yank down smoothly, and show the pencil completely intact!',
+          ],
+          secret: 'Your cupped fingers cover the path downward, turning a smooth vertical hand slide into a comical optical illusion.',
+        },
+        {
+          id: 54,
+          title: 'The Floating Folded Bill',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Crisp dollar bill + hidden quarter',
+          patter: 'Lightness isn’t weight—it’s finding the secret fulcrum.',
+          summary: 'Balance a folded paper bill straight across your flat open fingertips like a miniature flying carpet.',
+          steps: [
+            'Fold a crisp paper bill cleanly in half lengthwise to form a stiff roof crease.',
+            'Before laying it across your outstretched fingertips, secretly tuck a heavy quarter directly against your thumb side beneath the fold.',
+            'Rest the hidden coin right over the tip of your extended middle finger while holding the front tip totally clear.',
+            'Slowly rock your hand side to side—the paper bill glides and hovers in thin air!',
+          ],
+          secret: 'The concealed coin shifts the bill’s center of mass directly over your supporting fingertip so the protruding end appears completely weightless.',
+        },
+        {
+          id: 55,
+          title: 'The Vanishing Toothpick',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One wooden toothpick + tiny strip of clear tape',
+          patter: 'One snap and solid cedar turns straight into sunshine.',
+          summary: 'Make a wooden toothpick vanish into thin air just by opening your thumb—and snap it back instantly.',
+          steps: [
+            'Stick a tiny piece of clear tape securing the flat end of a toothpick directly onto the back of your right thumbnail.',
+            'Pinch your thumb and index finger together facing the crowd so the toothpick looks freely held.',
+            'Flick your wrist swiftly while extending your thumb backward behind your hand—the toothpick hides completely behind your thumb.',
+            'Close your hand again and snap forward to make it magically reappear as many times as you like!',
+          ],
+          secret: 'Clear tape anchors the toothpick straight behind the thumb bone; viewers facing forward see only empty air when your palm spreads open.',
+        },
+        {
+          id: 56,
+          title: 'The Rubber Band Through Thumb',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One medium stretchy rubber band',
+          patter: 'Solid flesh becomes pure breeze for half a heartbeat.',
+          summary: 'Pull a stretched rubber band right through the base of your solid thumb without breaking it.',
+          steps: [
+            'Loop a rubber band across your left thumb and left middle finger, stretching gently toward your audience.',
+            'With your right hand, pretend to hold the rear strand tightly while quietly pulling it up over the very tip of your left thumb.',
+            'Let the band snap gently tight against your thumb crease while still visibly holding tension.',
+            'Tug smoothly outward—the band zips cleanly right past your thumb bone as if melting straight through!',
+          ],
+          secret: 'Slipping the hidden back loop smoothly over the thumb tip releases the lock just moments before your pulling dramatic tug.',
+        },
+        {
+          id: 57,
+          title: 'The Stretching Rubber Band',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One stretchy rubber band',
+          patter: 'Warm breath turns ordinary rubber twice as long.',
+          summary: 'Slowly stretch a tiny rubber band cleanly to double its size right before everyone’s eyes.',
+          steps: [
+            'Pinch a normal rubber band cleanly near the middle between both hands so only a short 1-inch loop shows at the front.',
+            'Keep the extra loose slack carefully gathered behind your hidden fingers.',
+            'Blow gently onto the band and slowly ease slack outward through your fingers while maintaining steady light tension.',
+            'Watch the miniature loop smoothly double right out in front of their eyes!',
+          ],
+          secret: 'Controlling the hidden reserve behind your thumb lets you steadily feed extra length into view while the edges stay motionless.',
+        },
+        {
+          id: 58,
+          title: 'The Linking Paperclips',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Dollar bill + 2 standard paperclips',
+          patter: 'Pull two strangers apart—watch them tie the knot forever.',
+          summary: 'Clip two separate paperclips onto an S-folded bill, yank both ends, and watch them jump free linked together.',
+          steps: [
+            'Fold a dollar bill cleanly into a tight three-panel S-shape (like a Z).',
+            'Slide Paperclip 1 over the left-middle layers and Paperclip 2 over the right-middle layers so both clip cleanly onto separate loops.',
+            'Confirm aloud that the clips aren’t touching at all.',
+            'Grip both outer edges of the bill firmly and yank swiftly straight apart—both clips rocket into the air locked together as a chain!',
+          ],
+          secret: 'As the folded S-curve straightens violently, the overlapping inner curves force the open jaws of both clips directly inside one another.',
+        },
+        {
+          id: 59,
+          title: 'The Torn & Restored Napkin',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: '2 identical paper napkins',
+          patter: 'Regret takes a second—restoration takes a snap.',
+          summary: 'Tear a paper napkin cleanly into strips, roll it tight, and unfurl it completely whole.',
+          steps: [
+            'Before performing, crumple one intact spare napkin tightly into a tiny ball concealed lightly in your curled left palm.',
+            'Pick up the matching fresh napkin with both hands and dramatically rip it into small shreds right in front of your audience.',
+            'Crumple all the torn pieces into a tight ball matching the size of your hidden ball, quietly switching the intact ball to the front as you hold both hands together.',
+            'Wave a magic pass, unfurl the whole napkin proudly, and casually pocket the torn shreds with your free hand!',
+          ],
+          secret: 'Because both napkins look identical once crumpled, a relaxed pause while switching balls looks completely natural.',
+        },
+        {
+          id: 60,
+          title: 'The Walking Plastic Spoon',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One lightweight plastic or metal spoon',
+          patter: 'Tilt your gaze left and the silver obeys automatically.',
+          summary: 'Balance a spoon between two fingertips and make it glide left or right purely on command.',
+          steps: [
+            'Rest a clean spoon horizontally across the pads of both outstretched index fingers.',
+            'Slowly push your left finger gently inward toward the center—watch the spoon magically stay balanced as it slides sideways!',
+            'Then gently pull slightly on your right finger to command the spoon back the other way.',
+            'Ask a friend to shout "Left!" or "Right!" while it obeys seamlessly!',
+          ],
+          secret: 'Dynamic friction shifts smoothly toward whichever finger carries slightly less weight at that instant, automatically keeping the spoon centered.',
+        },
+        {
+          id: 61,
+          title: 'The Coin Through the Table',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One coin + sturdy wooden table',
+          patter: 'Wood isn’t solid if you knock at the right rhythm.',
+          summary: 'Smack a coin flat against the tabletop and pull it cleanly up from directly underneath.',
+          steps: [
+            'Sit at a table holding a coin plainly in your right hand while tucking your open left hand quietly under the table edge.',
+            'Hold the coin visibly beside your right shoulder saying "One, two, three!" while bringing your right palm straight down flat onto the wood.',
+            'Actually release the coin silently into your lap on the final swing back, slamming an empty flat right hand onto the tabletop.',
+            'Clink the coin straight up from your hidden lap hand to the underside of the wood and display it triumphantly!',
+          ],
+          secret: 'Classic misdirection and a confident hollow slam make viewers swear they heard the metal sink straight down through solid oak.',
+        },
+        {
+          id: 62,
+          title: 'The Living Straw Wrapper',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Paper straw wrapper + 2 drops cold water',
+          patter: 'Add one drop of ocean and watch plain paper wake up.',
+          summary: 'Turn an ordinary crumpled straw wrapper into a wriggling, crawling magical caterpillar.',
+          steps: [
+            'Tear off the very tip of a paper straw wrapper and push the remaining paper tightly down the straw like an accordion.',
+            'Slide the tightly scrunched worm gently off onto a dry clean dinner plate.',
+            'Dip your straw tip into ice water and let 1 or 2 tiny droplets fall squarely onto the center of the worm.',
+            'Watch the paper immediately twist, stretch, and crawl forward across the plate on its own!',
+          ],
+          secret: 'Water instantly swells the compressed dry paper fibers, forcing the accordion folds rapidly open like tiny expanding springs.',
+        },
+        {
+          id: 63,
+          title: 'The Instant Ice Freeze',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Unopened purified bottled water + freezer',
+          patter: 'Ice sleeps silently until one snap wakes every crystal.',
+          summary: 'Tap a bottle of crystal-clear cold water sharply on the counter and watch it flash-freeze solid.',
+          steps: [
+            'Lay an unopened bottle of purified (zero-impurity) water gently on its side in your freezer for about 2 hours 40 minutes (cold, still liquid!).',
+            'Carefully carry it out without shaking or bumping the sides.',
+            'Declare "Freeze!" and give the base of the bottle one crisp knock against the kitchen counter.',
+            'A dazzling wave of frost rockets instantly from bottom to top, turning liquid straight to slushy ice!',
+          ],
+          secret: 'Pure water can cool safely below 0°C ("supercooling") with no dust crystal to start freezing. One sharp jolt triggers nucleation instantaneously.',
+        },
+        {
+          id: 64,
+          title: 'The Hanging Nose Spoon',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Clean metal teaspoon',
+          patter: 'Zero glue, zero magnets—just pure stage dignity.',
+          summary: 'Balance a gleaming metal spoon hanging effortlessly straight off the tip of your nose.',
+          steps: [
+            'Wipe the curved inside bowl of a clean metal spoon briskly against your sleeve to warm it slightly.',
+            'Give one soft, barely visible exhale ("haah") onto your fingertip or spoon bowl for crisp natural grip.',
+            'Press the inside curve lightly down onto the very tip of your nose and let go slowly.',
+            'Raise both eyebrows and nod gently while it clings magically in place!',
+          ],
+          secret: 'A whisper of natural warmth and skin oil creates crisp micro-suction right along the rounded curve of the nose.',
+        },
+        {
+          id: 65,
+          title: 'The Vanishing Marker Cap',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One felt-tip marker or whiteboard pen',
+          patter: 'Caps have terribly short attention spans.',
+          summary: 'Appear to click a marker cap safely shut before yanking it straight into thin air.',
+          steps: [
+            'Hold an uncapped marker vertically in your right hand while pretending to press the cap firmly down over the tip with your left.',
+            'Stop just shy of clicking it shut, letting your left fingers quietly curl around the cap while smoothly slipping the empty bare marker away.',
+            'Announce the cap melted right off—wave your empty right hand and produce the cap from behind a friend’s ear!',
+            'Drop the cap back on with a loud confident snap!',
+          ],
+          secret: 'Viewers trust the familiar capping motion so automatically that they mentally "see" the cap lock onto the tip even while it stays in your left fingers.',
+        },
+        {
+          id: 66,
+          title: 'The Magnetic House Key',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One ordinary flat house key',
+          patter: 'Focus hard and plain brass clings straight against gravity.',
+          summary: 'Turn your hand completely upside down while a solid house key refuses to drop from your open palm.',
+          steps: [
+            'Place a flat house key lengthwise right across the inside center of your upturned palm.',
+            'Close your fist softly around the key, subtly pinching the side rim tightly between the creases of your folded fingers (or behind your bent index knuckle).',
+            'Slowly flip your hand palm-down toward the floor while letting your fingers open smoothly flat.',
+            'Watch the solid key cling impossibly upside down before snapping back up into your hand!',
+          ],
+          secret: 'Squeezing a tiny edge between adjacent skin folds creates enough invisible horizontal clamping force to hold lightweight brass completely suspended.',
+        },
+        {
+          id: 67,
+          title: 'The One-Second Crossed Knot',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Shoelace, ribbon, or soft string',
+          patter: 'Fold your patience, unfold your luck—watch the knot appear.',
+          summary: 'Tie a crisp real knot right in the middle of a string just by unfolding your crossed arms.',
+          steps: [
+            'Lay a soft shoelace or rope flat across a table.',
+            'Fold your arms snugly across your chest (one hand tucked under your opposite elbow, one resting above).',
+            'Bend down keeping arms folded and grab the left end with one hand and right end with the other.',
+            'Stand tall and simply pull both hands smoothly outward—a genuine tight knot forms instantaneously in mid-air!',
+          ],
+          secret: 'Folding your arms beforehand pre-ties a clean overhand loop right across your forearms; pulling the ends simply transfers that knot straight onto the cord.',
+        },
+        {
+          id: 68,
+          title: 'The Uphill Climbing Ring',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Snapped rubber band + borrowed ring',
+          patter: 'Whisper upward and gold climbs the slope all by itself.',
+          summary: 'Thread a ring onto a slanted stretched rubber band and watch it defy gravity climbing uphill.',
+          steps: [
+            'Break one rubber band so you have a single long straight elastic strand and slip a lightweight borrowed ring onto it.',
+            'Pinch the upper end high with your left hand, and pinch only the stretched middle with your right hand—keeping a generous extra tail tucked cleanly inside your lower fist.',
+            'Hold the band slanted sharply upward so the ring rests near your bottom right grip.',
+            'Subtly relax your lower thumb pressure just a hair—as the hidden extra rubber contracts upward, the ring rides steadily uphill!',
+          ],
+          secret: 'Viewers assume the whole band is fixed in place; silently releasing hidden elastic slack smoothly carries the ring upward like a conveyor belt.',
+        },
+        {
+          id: 69,
+          title: 'The Ghost Teabag Rocket',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'Paper tea bag + ceramic plate + lighter (adult supervision)',
+          patter: 'Every whisper carries warm spirits straight toward the ceiling.',
+          summary: 'Light the rim of an empty paper tea cylinder and watch it launch cleanly skyward like a ghost lantern.',
+          steps: [
+            'Snip open a standard folded paper tea bag, dump out the leaves, and unroll the empty tube into a tall upright cylinder.',
+            'Stand it cleanly on its flat bottom rim inside a heat-safe ceramic dish away from curtains or fans.',
+            'Carefully ignite the very top edge and step gently back.',
+            'As the glowing ring burns almost to the plate, the wispy ash hull blasts cleanly straight up into the air!',
+          ],
+          secret: 'Burning paper heats the trapped air column inside; once the cylinder weighs nearly nothing, rising convection currents launch the ash straight skyward.',
+        },
+        {
+          id: 70,
+          title: 'The Hidden-Thumb Fork Lift',
+          category: 'Coins & Everyday',
+          difficulty: 'Beginner',
+          props: 'One lightweight fork + dining napkin',
+          patter: 'Two fingertips are plenty when weight surrenders.',
+          summary: 'Cover a resting table fork lightly with your napkin edge and lift it smoothly off the cloth with zero grip.',
+          steps: [
+            'Lay a clean fork resting near the edge of a cloth napkin on the table.',
+            'Hover your relaxed hands cleanly flat over the fork tines while casually letting your lower pinky/thumb edge press quietly down onto the rear tip of the handle.',
+            'Press steadily straight downward onto the tail end—the fork tines tilt dramatically straight up into thin air!',
+            'Lift both hands immediately away to let the fork settle gently back flat onto the napkin!',
+          ],
+          secret: 'Basic seesaw leverage raises the heavy-looking front head dramatically whenever you lightly press the inconspicuous rear tail tip behind your hand.',
+        },
+        /* ---------- Mind Reading: 20 Zero-Prop Mentalism Tricks (#71–#90) ---------- */
+        {
+          id: 71,
+          title: 'The Three-Object Choice',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Coin, key, pen + written prediction',
+          patter: 'Eliminate two objects freely—you will always leave the one I wrote.',
+          summary: 'Use classic Magician’s Choice to steer any friend toward leaving your pre-predicted item.',
+          steps: [
+            'Before starting, write "You will be left with the KEY" on a folded note and set it untouched in plain sight.',
+            'Line up a Coin, Key, and Pen side by side. Ask them to "point to any two objects."',
+            'If their two do NOT include the Key, sweep those two smoothly off the table ("Okay, we’ll discard those!"). If their pair includes the Key, keep those two and discard the third!',
+            'Repeat once more with the final two: whichever way makes the Key survive wins—open the note to prove it matched!',
+          ],
+          secret: 'Equivoque ("Magician’s Choice") smoothly frames either "eliminate these" or "keep these" depending on what they pick, making every outcome feel 100% free.',
+        },
+        {
+          id: 72,
+          title: 'The Silent Pulse Count',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (hands only)',
+          patter: 'Count silently inside your mind—your wrist speaks louder than words.',
+          summary: 'Read subtle breathing pauses and tiny thumb twitches to sense the secret number they stop on.',
+          steps: [
+            'Ask a friend to choose any number from 1 to 10 silently without whispering a hint.',
+            'Rest two fingertips lightly over their relaxed inner wrist and ask them to count slowly "1… 2… 3…" out loud in their mind matching your gentle tap rhythm.',
+            'Watch carefully for the tiny involuntary change: a soft breath hold, micro-blink, or slight pulse shift the moment they pass their number.',
+            'Call out "Stop right there!" and name the exact digit they landed on!',
+          ],
+          secret: 'Almost everyone holds their breath for a split second right as they think of their secret number—subtle attentive observation reads that pause effortlessly.',
+        },
+        {
+          id: 73,
+          title: 'The One-Ahead Envelopes',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: '3 paper slips + pen',
+          patter: 'Three strangers, three secrets—read right through the paper.',
+          summary: 'Seemingly divine three folded words before opening a single slip by staying one envelope ahead.',
+          steps: [
+            'Ask three friends to write a city, a food, and a number on folded slips, collecting them neatly (sneakily remembering ONE known word you wrote/peeked, e.g., "Pizza" — put it on the bottom!).',
+            'Hold the top slip up to your forehead and confidently announce "Someone here wrote… Pizza!"',
+            'Open that slip silently for your eyes only, nod smiling ("Spot on!"), and memorize what is actually written inside it (say "Tokyo").',
+            'Hold the second slip up and call out "Tokyo!"—repeat once more until all three minds appear completely read!',
+          ],
+          secret: 'The legendary One-Ahead Principle stays just one folded slip ahead of the crowd so you verify your previous bluff while reading the next real answer.',
+        },
+        {
+          id: 74,
+          title: 'The Five-Second Carrot Force',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure spoken mentalism)',
+          patter: 'Keep up quickly—do not stop to think!',
+          summary: 'Fire off fast simple additions and watch nearly everyone instantly shout "Carrot!"',
+          steps: [
+            'Write the word "CARROT" face-down on a scrap of paper beforehand and slide it cleanly toward your friend.',
+            'Rapid-fire simple sums demanding fast answers: "2+2?" (4), "4+4?" (8), "8+8?" (16), "16+16?" (32).',
+            'Add one playful curveball: "Think of a number between 5 and 12 quickly!"',
+            'Immediately snap: "Quick—first VEGETABLE that pops into your head!" Flip the note to reveal CARROT!',
+          ],
+          secret: 'Fast arithmetic momentarily crowds working memory, funneling most listeners directly onto the single most prototypical vegetable in everyday language.',
+        },
+        {
+          id: 75,
+          title: 'The Silent Gaze (1 to 4)',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure spoken mentalism)',
+          patter: 'Hold one number quietly between your eyebrows.',
+          summary: 'Predict the exact number someone chooses from 1 to 4 with surprising psychological accuracy.',
+          steps: [
+            'Write "3" quietly inside your palm or on a folded napkin beforehand.',
+            'Look warmly at a friend and say, "Quickly think of a number from 1 to 4—don’t say it aloud."',
+            'Smile gently, pause one dramatic heartbeat, and tap the table exactly three times.',
+            'Reveal the napkin reading "3"—most spectators freeze in sheer disbelief!',
+          ],
+          secret: 'Given 1–4, people instinctively reject edges (1 and 4) as "too obvious" and skip 2 as "too plain," leaving 3 overwhelmingly favored.',
+        },
+        {
+          id: 76,
+          title: 'The Magic Number Seven',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure spoken mentalism)',
+          patter: 'Between one and ten, human minds always pick the lone island.',
+          summary: 'Predict a freely chosen number from 1 to 10 before the listener even blinks.',
+          steps: [
+            'Pre-write "7" boldly inside a folded napkin and drop it beside your friend’s plate.',
+            'Ask: "Think of any whole number between 1 and 10—make it feel completely random."',
+            'Ask them to lock it into memory before you slowly nod and slide the napkin forward.',
+            'Unfold the napkin to show "7"—celebrate the hit (and laugh warmly if they hit 3, your backup second guess!).',
+          ],
+          secret: 'Across psychology studies, 7 feels uniquely "random" and un-patterned because it is neither even nor a multiple of 5 nor on either edge.',
+        },
+        {
+          id: 77,
+          title: 'The Missing Musical Note',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (your humming voice)',
+          patter: 'I can plant one single sound silently right inside your head.',
+          summary: 'Hum an unfinished melody line so everyone in the room hears—and hums—your exact secret note.',
+          steps: [
+            'Tell the group you can beam one musical note silently without speaking its pitch.',
+            'Hum gently up the familiar scale: "Do, Re, Mi, Fa, Sol, La, Ti…"—stopping dead right on "Ti!"',
+            'Pause three dramatic seconds holding complete silence.',
+            'Count "3, 2, 1—sing it!"—the entire room erupts singing the exact high "Do!" together!',
+          ],
+          secret: 'Musical leading tones create irresistible expectation; the brain reflexively resolves the tension straight onto the tonic home note.',
+        },
+        {
+          id: 78,
+          title: 'The Black-Means-Next Code',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'A partner in on the secret',
+          patter: 'I will step outside while you choose—my telepathy clears every wall.',
+          summary: 'Leave the room while friends pick an object, return, and name it effortlessly via your partner’s word cue.',
+          steps: [
+            'Agree secretly with one trusted friend beforehand: whichever ordinary item they name that is BLACK means "the very next item is the secret pick!"',
+            'Step outside while the group chooses any visible room item (say, the toaster).',
+            'Return dramatically and listen as your partner casually asks: "Is it the lamp? No? Is it my black jacket? No? Is it the toaster?"',
+            'Pause thoughtfully before declaring triumphantly: "Yes—it is the toaster!"',
+          ],
+          secret: 'Listeners search obsessively for hand signs or blinking while completely overlooking the simple word-color cue hidden in plain dialogue.',
+        },
+        {
+          id: 79,
+          title: 'The Nine-Square Corner Code',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: '9 objects in a 3×3 grid + partner',
+          patter: 'Every object broadcasts its position if you know where to listen.',
+          summary: 'Leave the room while friends tap one item out of nine, then return and spot it instantly.',
+          steps: [
+            'Arrange 9 small everyday items cleanly in a 3×3 square on a coffee table.',
+            'While you wait outside, your partner quietly places their finger on any unrelated item—touching the exact corner of that object matching the chosen item’s place on the 3×3 grid (e.g., top-left corner = top-left item!).',
+            'Step back inside, glance casually down at their subtle pointer corner, and wait a theatrical beat.',
+            'Dramatically lift the exact chosen item high above the table!',
+          ],
+          secret: 'The tiny micro-location on a single object encodes all nine squares simultaneously, leaving even sharp observers completely baffled.',
+        },
+        {
+          id: 80,
+          title: 'The Triangle in a Circle',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Notepad + pen',
+          patter: 'Draw quickly—geometry always whispers the same secrets.',
+          summary: 'Predict two freely chosen geometric shapes drawn one inside the other before anyone touches a pen.',
+          steps: [
+            'Secretly draw a bold triangle inside a circle on your notepad, keeping the sketch tucked face-down.',
+            'Tell a friend: "Picture one simple geometric shape—now quickly picture a second, different shape sitting directly inside it."',
+            'Ask them to sketch their pair quickly out loud or on paper.',
+            'Flip your pad proudly—the vast majority of listeners will stare wide-eyed at a triangle inside a circle!',
+          ],
+          secret: 'Because circles invite enclosure and triangles feel iconic yet distinct, that exact pair surfaces repeatedly across independent psychology trials.',
+        },
+        {
+          id: 81,
+          title: 'The Shoe Size & Age Mind-Read',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Phone calculator',
+          patter: 'Four innocent taps spill your entire biography.',
+          summary: 'Ask a friend to enter their shoe size through a quick formula—read both their shoe size and age at once.',
+          steps: [
+            'Ask a friend (with whole-number shoe size under 20) to type their shoe size into a calculator.',
+            'Tell them: "Multiply by 5, add 50, then multiply that total by 20."',
+            'Next: "Add 1026 (use 1025 if your birthday hasn’t passed yet this year), then subtract your 4-digit birth year."',
+            'Read their screen straight off: the opening digit(s) reveal their shoe size, and the final two digits reveal their exact age!',
+          ],
+          secret: 'Simplifying ((S×5+50)×20)+1026−B gives 100S+(2026−B), neatly packing shoe size in the hundreds place and age in the final two digits.',
+        },
+        {
+          id: 82,
+          title: 'The Same-Weekday Memory Hack',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (one date memorization)',
+          patter: 'Every calendar shares secret twin days hidden in plain sight.',
+          summary: 'Know the instant weekday of 4/4, 6/6, 8/8, 10/10, and 12/12 all year long.',
+          steps: [
+            'Check just ONE date on this year’s calendar: April 4 (4/4). Remember its weekday (say Saturday).',
+            'Tell friends they can quiz you on 4/4, 6/6, 8/8, 10/10, 12/12, or even 5/9, 9/5, 7/11, 11/7!',
+            'Wait a calm second while pretending to calculate rapidly in your head.',
+            'Call out the exact same weekday (e.g. Saturday!) every single time!',
+          ],
+          secret: 'John Conway’s Doomsday Rule proves all even-month double dates (4/4, 6/6, 8/8, 10/10, 12/12) plus 9-to-5/7-11 dates always fall on the exact same weekday every year.',
+        },
+        {
+          id: 83,
+          title: 'The Silent Blink Lie Detector',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (pure observation)',
+          patter: 'Tell three truths and one bold fib—your eyes confess first.',
+          summary: 'Spot a playful lie among four quick spoken answers by watching tiny timing delays.',
+          steps: [
+            'Ask a friend to secretly pick one simple truth question to lie about (e.g., "What did you eat for breakfast?").',
+            'Fire off 4 quick casual questions at an easy steady rhythm, watching right after they speak.',
+            'Notice which answer brings a micro-pause before starting, slightly raised shoulders, or a rapid flutter of blinks right afterward.',
+            'Point smoothly and call out the single lie to loud laughter!',
+          ],
+          secret: 'Inventing a false detail takes slightly more mental processing than recalling memory, often producing a subtle hesitation or nervous blink burst.',
+        },
+        {
+          id: 84,
+          title: 'The Hidden Dice Tower Sum',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: '3 ordinary six-sided dice',
+          patter: 'I cannot see inside solid ivory—I just listen to its balance.',
+          summary: 'Peek solely at the top face of three stacked dice and instantly announce the sum of all 5 hidden inner faces.',
+          steps: [
+            'Turn your back and let a friend stack 3 ordinary dice into a neat vertical tower.',
+            'Ask them to carefully add up ALL 5 hidden horizontal faces touching each other or the table (don’t reveal the total!).',
+            'Turn around for half a second, glance solely at the very top face showing upward, and subtract it silently from 21.',
+            'Dramatically announce the exact hidden sum faster than anyone could verify it!',
+          ],
+          secret: 'Opposite faces on every standard die always sum to 7. Three dice equal 21 total across their top and bottom faces—subtract the single visible top face to know the other five!',
+        },
+        {
+          id: 85,
+          title: 'The Missing Digit Mind-Read',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Paper & pen',
+          patter: 'Tell me half a secret and arithmetic hands me the rest.',
+          summary: 'Let a friend subtract a reversed 2-digit number and hide one digit—name the missing digit instantly.',
+          steps: [
+            'Ask a friend to think of any 2-digit number with different digits (like 72).',
+            'Have them reverse it (27) and subtract the smaller from the larger (72−27 = 45).',
+            'Ask them to tell you just ONE digit of their final answer (e.g., "4").',
+            'Silently subtract their digit from 9 and immediately announce the hidden digit ("5!")!',
+          ],
+          secret: 'Reversing any two-digit number ab and subtracting yields 9×|a−b|, whose digits always add up cleanly to 9.',
+        },
+        {
+          id: 86,
+          title: 'The Three-Word Tell',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'None (spoken mentalism)',
+          patter: 'Every secret carries one extra heartbeat when spoken aloud.',
+          summary: 'Have a friend say three animal names out loud—including one secret pick—and expose their hidden favorite.',
+          steps: [
+            'Ask a friend to silently choose one favorite animal, then blend it smoothly among two decoy animals ("Lion, Giraffe, Otter").',
+            'Remind them to keep an absolute poker face while reciting all three slowly.',
+            'Watch for the slight tonal lift, softer volume, or brief breath reset landing uniquely around one word.',
+            'Echo that single word softly back—and watch their jaw drop!',
+          ],
+          secret: 'Subtle prosody leaks whenever people guard one specific item, turning casual listening into convincing mind reading.',
+        },
+        {
+          id: 87,
+          title: 'The Center-Tear Peek',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Small square paper + pen',
+          patter: 'Write one word, fold it tight, let it turn to dust.',
+          summary: 'Tear a folded prediction square into tiny scraps while calmly glimpsing the secret word written right inside.',
+          steps: [
+            'Draw a tiny neat circle in the very center of a small square note and ask someone to print one secret word strictly inside that ring.',
+            'Fold the square cleanly in half, then in half again so their word sits snugly inside the thick folded corner.',
+            'Hold the folded corner tucked invisibly beneath your thumb while tearing away the empty outer layers into confetti.',
+            'Wait a calm beat, unfold that tiny kept center quietly against your palm as you drop the scraps, read it, and announce it dramatically!',
+          ],
+          secret: 'Because everyone stares at the fluttering outer shreds you toss away, nobody watches the tiny center square resting calmly beneath your thumb.',
+        },
+        {
+          id: 88,
+          title: 'The 5 Binary Magic Cards',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: '5 handmade index cards',
+          patter: 'Five flashes of ink unlock any secret from one to thirty-one.',
+          summary: 'Show five simple number cards—just from hearing which cards hold their number, reveal it instantaneously.',
+          steps: [
+            'Make 5 cards for numbers 1–31: Card 1 holds odd numbers (starts 1); Card 2 holds numbers with binary bit 2 (starts 2); Card 3 starts 4; Card 4 starts 8; Card 5 starts 16.',
+            'Ask a friend to secretly pick ANY whole number between 1 and 31.',
+            'Show each card and simply have them nod "Yes" or "No" whether their secret number appears on it.',
+            'Silently add together ONLY the very first number printed in the top-left corner of every "Yes" card—reveal their exact number!',
+          ],
+          secret: 'Every number from 1 to 31 has one unique binary recipe using 1, 2, 4, 8, and 16. The top-left corner numbers sum straight back to their secret pick every time!',
+        },
+        {
+          id: 89,
+          title: 'The Blue Pineapple Effect',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: 'Folded prediction card',
+          patter: 'Whatever you forbid, the mind instantly paints in neon.',
+          summary: 'Force an absurdly specific image into someone’s mind just by playfully forbidding them from picturing it.',
+          steps: [
+            'Slide a folded sketch card reading "BLUE PINEAPPLE" face-down before your friend.',
+            'Smile and warn sternly: "Close your eyes—whatever you do, do NOT picture a shiny blue pineapple wearing tiny sunglasses."',
+            'Wait two seconds until they laugh aloud and confess the exact image popped instantly into mind.',
+            'Flip your prediction card dramatically—a playful demonstration of irresistible mental suggestion!',
+          ],
+          secret: 'Ironic process theory guarantees that trying NOT to picture a concrete object forces the brain to conjure that exact image first to monitor against it.',
+        },
+        {
+          id: 90,
+          title: 'The Magic-Word Coin Walk',
+          category: 'Mind Reading',
+          difficulty: 'Beginner',
+          props: '5 coins in a row + paper slip',
+          patter: 'Spell your name silently—every letter marches straight to destiny.',
+          summary: 'Spell any first name tapping across 5 coins while predicting the exact coin they land upon.',
+          steps: [
+            'Lay 5 coins in a neat circle on the table numbered silently clockwise 1–5 (with one coin notably shiny or heads-up as Coin 1).',
+            'Ask your friend to start at Coin 1 and silently tap one coin clockwise for each letter in their first name.',
+            'Count the letters of their first name discreetly on your fingers (modulo 5: remainder 1=Coin 1, 2=Coin 2… 0=Coin 5!).',
+            'Wave your hand above their stopping coin before turning your face back around and lift it triumphantly!',
+          ],
+          secret: 'Modulo-5 counting turns any name length into an instant position around a 5-coin ring with zero peeking required.',
+        },
+        /* ---------- Math Magic: 20 Easy Self-Working Tricks (#91–#110) ---------- */
+        {
+          id: 91,
+          title: 'The Always-37 Miracle',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Calculator or scrap paper',
+          patter: 'Pick any matching trio—every road ends at thirty-seven.',
+          summary: 'Divide any repeating 3-digit number by the sum of its digits and land squarely on 37 every time.',
+          steps: [
+            'Write "37" boldly inside a sealed envelope before starting.',
+            'Ask a friend to choose any single digit (1–9) and write it three times (like 555 or 888).',
+            'Have them add those three digits together (e.g., 5+5+5 = 15) and divide the big number by that sum (555 ÷ 15).',
+            'Open the sealed envelope—37 appears every single time without exception!',
+          ],
+          secret: 'Every repeating 3-digit number equals 111 × d, while its digit sum is 3 × d. Dividing cancels d cleanly, leaving 111 ÷ 3 = 37 forever!',
+        },
+        {
+          id: 92,
+          title: 'The Nine-Times Finger Machine',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (your own 10 fingers)',
+          patter: 'Humans were born carrying a pocket calculator.',
+          summary: 'Multiply any number 1–10 by 9 instantaneously using nothing except your two outstretched hands.',
+          steps: [
+            'Hold both hands flat facing away from you with all 10 fingers spread wide (left pinky = 1, right pinky = 10).',
+            'Ask someone to call out any multiple of 9 from 9×1 up to 9×10 (say 9×7).',
+            'Fold down just the 7th finger from the left.',
+            'Count fingers standing left of the fold (6) and right of the fold (3)—read the answer straight off your hands: 63!',
+          ],
+          secret: 'Folding the Nth finger automatically leaves N−1 tens on the left and 10−N ones on the right: 10(N−1) + (10−N) = 9N.',
+        },
+        {
+          id: 93,
+          title: 'Instant Squares Ending in 5',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (lightning mental math)',
+          patter: 'Beat any phone calculator before its screen even unlocks.',
+          summary: 'Square 35, 65, 85, or 95 instantly in your head in less than one second.',
+          steps: [
+            'Challenge a friend with a calculator to race you squaring any 2-digit number ending in 5 (say 75 × 75).',
+            'Grab only the first digit (7) and multiply it by the very next whole number (7 × 8 = 56).',
+            'Simply tack "25" squarely onto the back end.',
+            'Shout "5,625!" before their thumbs finish typing!',
+          ],
+          secret: 'Expanding (10a + 5)² yields 100a(a + 1) + 25—guaranteeing the final digits are always 25 and the opening digits equal a×(a+1).',
+        },
+        {
+          id: 94,
+          title: 'The Carousel Number 142857',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Phone calculator',
+          patter: 'Some numbers refuse to break—they simply dance in circles.',
+          summary: 'Multiply 142857 by 1 through 6 and watch the exact same six digits orbit like magic.',
+          steps: [
+            'Type 142,857 cleanly onto a calculator screen.',
+            'Multiply by 2 (285714), 3 (428571), 4 (571428), 5 (714285), and 6 (857142)—every digit stays identical in a rotating loop!',
+            'Build dramatic suspense before asking what happens at × 7.',
+            'Tap "= 7" to shatter the loop into six beaming nines: 999,999!',
+          ],
+          secret: '142857 is the repeating decimal cycle of 1/7 (0.142857…), so multiplying by k simply starts the exact same endless cycle k steps ahead.',
+        },
+        {
+          id: 95,
+          title: 'The Disappearing Nine Digit',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Calculator + paper',
+          patter: 'Hide one digit from sight—arithmetic shouts it aloud anyway.',
+          summary: 'Have a friend multiply any number by 9, conceal one digit, and expose it in one second.',
+          steps: [
+            'Ask a friend to enter any multi-digit number (say 482) and multiply it by 9 (= 4338).',
+            'Tell them to secretly cross out any single NON-ZERO digit (say they hide the 8) and read aloud the remaining digits in any order ("4, 3, 3").',
+            'Mentally sum what you heard (4+3+3 = 10), then count up to the very next multiple of 9 (18 − 10 = 8).',
+            'Instantly reveal: "You hid the number 8!"',
+          ],
+          secret: 'Every multiple of 9 has digits that always sum cleanly to another multiple of 9; the gap upward reveals the single missing digit immediately.',
+        },
+        {
+          id: 96,
+          title: 'The Instant 1001 Echo',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Phone calculator',
+          patter: 'Seven, eleven, and thirteen always echo your thoughts twice.',
+          summary: 'Multiply any 3-digit number by 7, then 11, then 13—and watch it magically clone itself side by side.',
+          steps: [
+            'Ask a friend to type any secret 3-digit number (say 369) into their calculator.',
+            'Tell them: "Multiply by 7, hit equals. Multiply by 11, hit equals. Multiply by 13, hit equals!"',
+            'Pause dramatically before turning their screen around.',
+            'They gasp seeing their secret echoed twice: 369,369!',
+          ],
+          secret: '7 × 11 × 13 equals exactly 1,001—and multiplying any 3-digit number by 1,001 clones it instantly next to itself (abc × 1001 = abcabc).',
+        },
+        {
+          id: 97,
+          title: 'The Nine-Times Ladder',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Napkin + pen',
+          patter: 'Mathematics writes poetry if you read down instead of across.',
+          summary: 'Fill out the entire 9-times table instantly without multiplying once.',
+          steps: [
+            'List "9×1 =" down through "9×10 =" neatly down the left edge of a napkin.',
+            'Write the digits 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 straight down the tens column.',
+            'Then climb cleanly back up writing 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 upward in the ones column.',
+            'Admire every single product (09, 18, 27… 90) flawlessly solved in five seconds!',
+          ],
+          secret: 'Adding 9 is identical to adding 10 (+1 left digit) and subtracting 1 (−1 right digit), producing a crisp mirrored ladder.',
+        },
+        {
+          id: 98,
+          title: 'The Drop-the-Zero Mind-Read',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (pure spoken mentalism)',
+          patter: 'Give me your ending total—I’ll erase the disguise instantly.',
+          summary: 'Ask someone to run three simple steps, hear their final answer, and read their starting number effortlessly.',
+          steps: [
+            'Ask a friend to secretly pick any positive whole number (e.g., 14).',
+            'Tell them: "Multiply by 5, add 5, then multiply that total by 2." (e.g., 14×5=70, +5=75, ×2=150).',
+            'Ask them to read just their final total aloud ("150").',
+            'Mentally drop the trailing zero ("15") and subtract 1 ("14") to instantly announce their exact secret number!',
+          ],
+          secret: 'Algebra simplifies (5x + 5) × 2 to 10x + 10 = 10(x + 1). Dropping the final zero divides by 10, leaving x + 1—just subtract 1!',
+        },
+        {
+          id: 99,
+          title: 'The Classic Birthday Year Read',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Phone calculator',
+          patter: 'Three digits hold both a number you chose and every candle on your cake.',
+          summary: 'Turn any number 1–9 into a 3-digit stamp displaying both their secret pick and exact age.',
+          steps: [
+            'Ask a friend to enter any single number from 1 to 9 on their calculator.',
+            'Say: "Multiply by 2, add 5, multiply by 50."',
+            'Next: "If your birthday already happened this year add 1776 (otherwise add 1775). Now subtract your 4-digit birth year."',
+            'Point proudly at the 3-digit screen: first digit = their chosen number, last two digits = their exact age!',
+          ],
+          secret: '((n×2+5)×50)+1776−B equals 100n+(2026−B), locking the secret digit in the hundreds column and their exact age in the final pair. (Add +1 to 1776 each new calendar year!)',
+        },
+        {
+          id: 100,
+          title: 'The 6174 Black Hole',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Paper & pen or phone calculator',
+          patter: 'Every four-digit path on Earth gets pulled into one gravity well.',
+          summary: 'Sort and subtract any 4-digit number repeatedly—in at most 7 moves it hits 6174 every single time.',
+          steps: [
+            'Hand a friend a folded slip reading "6174" before starting.',
+            'Have them write ANY 4-digit number using at least two different digits (like 3524).',
+            'Rearrange digits largest-to-smallest minus smallest-to-largest (5432 − 2345 = 3087). Repeat with each new answer (8730 − 0378 = 8352, 8532 − 2358 = 6174).',
+            'Within at most 7 rounds they hit 6174—and open your folded note in awe!',
+          ],
+          secret: 'Discovered by mathematician D. R. Kaprekar in 1949, 6174 is the unique fixed attractor (7641 − 1467 = 6174) pulling every valid 4-digit number straight inside.',
+        },
+        {
+          id: 101,
+          title: 'The 3×3 Calendar Sum',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Any wall calendar',
+          patter: 'Tell me only the heart of the square—I know all nine days.',
+          summary: 'Hear only the center date of any circled 3×3 calendar box and announce the total of all 9 dates in one glance.',
+          steps: [
+            'Ask a friend to circle ANY neat 3×3 block of 9 dates on a calendar page.',
+            'Tell them to whisper solely the single date sitting dead center inside the box (say 15).',
+            'Silently multiply that middle date by 9 (15 × 9 = 135).',
+            'Call out the exact total while they frantically add all 9 dates on their phone!',
+          ],
+          secret: 'Symmetry balances every surrounding pair cleanly around the center (c−8 + c+8 = 2c, etc.), so the average of all 9 dates is identically c—total = 9c!',
+        },
+        {
+          id: 102,
+          title: 'The Scrambled Phone Number',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Phone calculator',
+          patter: 'Scramble your digits however wildly—nine always waits at the finish.',
+          summary: 'Subtract any scrambled number from its original and prove the digits always collapse down to 9.',
+          steps: [
+            'Have someone enter their 7- or 10-digit phone number (or any random long number).',
+            'Ask them to type the EXACT same digits in any completely scrambled order and subtract the smaller from the larger.',
+            'Now tell them to repeatedly add the digits of their answer together until just one single digit remains.',
+            'Unveil a sealed note predicting "9" every single time!',
+          ],
+          secret: 'Shuffling digits preserves the number’s remainder modulo 9, so the difference between any number and its scramble is always divisible by 9—its digital root is forever 9.',
+        },
+        {
+          id: 103,
+          title: 'The 12345679 Favorite Digit',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Calculator',
+          patter: 'One missing eight unlocks an army of your lucky number.',
+          summary: 'Multiply 12345679 by nine times someone’s favorite digit to flood their entire screen with that digit.',
+          steps: [
+            'Ask a friend to type 12345679 (pointing out playfully that the "8" was left out!).',
+            'Ask their favorite single digit from 1 to 9 (say 7).',
+            'Silently multiply it by 9 in your head (7 × 9 = 63) and tell them "Multiply your screen by 63!"',
+            'Watch the screen explode with nine glowing copies of their favorite digit: 777,777,777!',
+          ],
+          secret: '12,345,679 × 9 equals exactly 111,111,111. Multiplying by any digit d times 9 fills all nine digits cleanly with d.',
+        },
+        {
+          id: 104,
+          title: 'Lightning Multiply by 25',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (mental math)',
+          patter: 'Stop seeing twenty-five—start counting silver quarters.',
+          summary: 'Multiply huge numbers by 25 instantaneously by dividing by 4 in your head.',
+          steps: [
+            'Challenge a friend to pick any multiple of 4 (say 48 × 25 or 36 × 25).',
+            'Ignore 25 completely—simply divide their number cleanly by 4 (48 ÷ 4 = 12).',
+            'Slap two zeroes right onto the back end ("1,200!").',
+            'Bonus: if there’s a remainder (1, 2, or 3), end in 25, 50, or 75 instead of 00!',
+          ],
+          secret: 'Since 25 equals 100 ÷ 4, dividing by 4 and shifting two decimal places gives exact answers instantaneously.',
+        },
+        {
+          id: 105,
+          title: 'The Instant 1-to-100 Sum',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Napkin + pen',
+          patter: 'A ten-year-old stunned his professor with one brilliant fold.',
+          summary: 'Add every single number from 1 all the way up to 100 in less than three seconds.',
+          steps: [
+            'Dare anyone to add 1 + 2 + 3 + … + 99 + 100 before you finish writing one line.',
+            'Pair opposite ends cleanly: 1+100 = 101, 2+99 = 101, 3+98 = 101…',
+            'Note how there are cleanly 50 identical pairs making 101 each.',
+            'Multiply 50 × 101 and write down "5,050!" before anyone hits 15 on their phone!',
+          ],
+          secret: 'Carl Friedrich Gauss’s classic pairing shortcut computes any sequence 1 to N instantly as N × (N + 1) ÷ 2.',
+        },
+        {
+          id: 106,
+          title: 'Fast Multiply by 99',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (mental math)',
+          patter: 'Subtract one, subtract from a hundred—beat silicon every time.',
+          summary: 'Multiply any 2-digit number by 99 in your head instantly with two tiny subtractions.',
+          steps: [
+            'Ask someone to shout out any 2-digit number (say 42 × 99).',
+            'First two digits: simply subtract 1 (42 − 1 = 41).',
+            'Last two digits: subtract their number from 100 (100 − 42 = 58).',
+            'Read both halves side by side smoothly: "4,158!"',
+          ],
+          secret: 'Algebraically 100(N−1) + (100−N) simplifies directly to 99N—exact for every two-digit number from 10 to 99.',
+        },
+        {
+          id: 107,
+          title: 'The Five-Number Mind Call',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (mental math)',
+          patter: 'Whisper just one total and I’ll read all five numbers aloud.',
+          summary: 'Hear the sum of five consecutive numbers and rattle off every single one instantly.',
+          steps: [
+            'Ask someone to secretly write down ANY 5 consecutive whole numbers (like 14, 15, 16, 17, 18).',
+            'Have them add all five together and whisper ONLY the grand total ("80").',
+            'Quickly divide that total by 5 in your head (80 ÷ 5 = 16)—that’s always the dead-center number!',
+            'Count two down and two up and read all five aloud: "14, 15, 16, 17, and 18!"',
+          ],
+          secret: 'Five consecutive numbers balance symmetrically around their median, so their sum always equals exactly 5 × middle number.',
+        },
+        {
+          id: 108,
+          title: 'The Domino Chain Prophecy',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Standard double-six domino set',
+          patter: 'Build any winding labyrinth you wish—I wrote both endpoints beforehand.',
+          summary: 'Secretly pocket one domino, let friends chain all remaining tiles, and predict the two outer end numbers.',
+          steps: [
+            'Secretly slip ANY single non-double domino (say the 2–5 tile) cleanly out of a full set into your pocket.',
+            'Write those two digits ("2" and "5") inside a folded card resting right on the table.',
+            'Invite friends to link all 27 remaining dominoes legally end-to-end into one giant snake.',
+            'Open the folded card—the two dangling ends of the entire chain match 2 and 5 every single time!',
+          ],
+          secret: 'Every number appears an even number of times (8×) in a full double-six set. Removing one tile leaves only those two end values unmatched (7× each), forcing them to end the chain.',
+        },
+        {
+          id: 109,
+          title: 'The Pyramid of Nines',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'Paper & pen or calculator',
+          patter: 'Climb upward by ones—watch the nines descend in perfect formation.',
+          summary: 'Show a mesmerizing escalating number pyramid that unlocks 987,654,321 step by step.',
+          steps: [
+            'Write line 1: 1 × 8 + 1 = 9.',
+            'Write line 2: 12 × 8 + 2 = 98, then line 3: 123 × 8 + 3 = 987.',
+            'Have your friend keep adding digits on their phone (1234×8+4 = 9876…) watching the descending stairs grow.',
+            'Finish at 123456789 × 8 + 9 = 987,654,321!',
+          ],
+          secret: 'Each sequential term equals a rising sum of repunits (111… + 11… + 1), cleanly flipping the multiplication by 8 into descending nines.',
+        },
+        {
+          id: 110,
+          title: 'Instant Multiply Near 100',
+          category: 'Math Magic',
+          difficulty: 'Beginner',
+          props: 'None (mental math)',
+          patter: 'Distance below one hundred writes the whole answer automatically.',
+          summary: 'Multiply numbers like 97 × 96 instantly in your head faster than anyone can reach a phone.',
+          steps: [
+            'Ask someone for two numbers in the 90s (say 97 × 96).',
+            'Note how far each sits below 100 (97 is 3 below; 96 is 4 below).',
+            'Cross-subtract either pair for the left half: 97 − 4 = 93. Multiply the tiny gaps for the right half: 3 × 4 = 12.',
+            'Read them straight together: "9,312!" (Pad with a leading zero if under 10, like 98×97 → 9506).',
+          ],
+          secret: 'Writing (100−x)(100−y) expands directly to 100(100−x−y) + xy—instant mental algebra with zero heavy carrying.',
+        },
+        /* ---------- Optical & Parlour: 20 Easy Showstoppers (#111–#130) ---------- */
+        {
+          id: 111,
+          title: 'The Detached Thumb',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'None (just your two hands)',
+          patter: 'Relax—it pops right back on before dinner.',
+          summary: 'Perform the timeless parlor gag of seemingly sliding the top half of your thumb completely off.',
+          steps: [
+            'Turn your left palm toward yourself, bending your left thumb downward cleanly across the palm.',
+            'Bring your right hand across to cover the knuckle seam, tucking your bent right thumb straight beside the knuckle to masquerade as your left thumb’s tip.',
+            'Curl your right index finger smoothly around the fake seam to disguise the joint.',
+            'Smoothly slide your right hand sideways an inch—showing the "severed" thumb glide free before snapping it cleanly back!',
+          ],
+          secret: 'Keeping your right index knuckle hugging the joint aligns both skin tones so cleanly that spectators’ brains fuse two separate thumbs into one unbroken finger.',
+        },
+        {
+          id: 112,
+          title: 'The Hole in Your Hand',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'One rolled sheet of paper',
+          patter: 'Two eyes disagree—so your brain invents a doorway.',
+          summary: 'Look straight through a paper tube with both eyes open to see a spooky round hole right inside your palm.',
+          steps: [
+            'Roll an ordinary sheet of paper into a simple loose tube about one inch wide.',
+            'Hold the tube straight up against your right eye and keep BOTH eyes calmly open staring straight ahead.',
+            'Press your open left palm flat against the left side of the paper tube roughly halfway down.',
+            'Wait two seconds—your vision fuses into a dramatic clear round window carved straight through the middle of your own hand!',
+          ],
+          secret: 'Binocular rivalry overlaps the open tunnel image seen by your right eye straight onto the solid palm image reported by your left eye.',
+        },
+        {
+          id: 113,
+          title: 'The Magnetic Index Fingers',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'None (hands only)',
+          patter: 'You don’t need magnets—relaxation pulls them tight.',
+          summary: 'Hold two raised fingertips barely apart and watch them mysteriously snap together all by themselves.',
+          steps: [
+            'Interlock all eight fingers tightly with palms pressed together, leaving only both index fingers pointing straight up side-by-side.',
+            'Spread your two index fingertips cleanly about one inch apart.',
+            'Tell friends to stare straight at the bright gap between their tips while keeping them perfectly still.',
+            'Within 10–15 seconds, everyone’s fingers mysteriously pull tightly together without trying!',
+          ],
+          secret: 'Holding the fingers splayed apart strains tiny hand tendons; as those muscles naturally fatigue and relax, the fingers glide automatically toward each other.',
+        },
+        {
+          id: 114,
+          title: 'The Bending Spoon Illusion',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'One ordinary metal spoon',
+          patter: 'Just focus steady heat right along the narrowest curve.',
+          summary: 'Make a solid stainless spoon appear to slowly droop and soften like warm butter right in your fingers.',
+          steps: [
+            'Grip the bottom handle tip of a metal spoon lightly inside both clenched fists with the angled neck resting out front.',
+            'Quietly let the lower end pivot slowly downward inside your palm while gradually tilting the upper bowl backward slightly behind your index fingertip.',
+            'Your thumb covers the pivot crease so the top angle appears continuously bending.',
+            'Give it a brisk shake upward to "snap" the metal rigid again before handing it out to inspect!',
+          ],
+          secret: 'Because your finger conceals the handle edge pivoting downward inside your fist, the visible upper neck appears to sag like soft melting taffy.',
+        },
+        {
+          id: 115,
+          title: 'The Wobbly Rubber Pencil',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'One wooden pencil',
+          patter: 'One quick bounce turns solid oak into cooked spaghetti.',
+          summary: 'Shake a stiff wooden pencil smoothly up and down until it bends magically like flexible rubber.',
+          steps: [
+            'Pinch an unsharpened wooden pencil lightly near its eraser end strictly between thumb and index fingertip.',
+            'Wiggle your wrist crisply up and down in a short relaxed bounce about two inches high.',
+            'Maintain a steady hypnotic speed right in front of your audience’s gaze.',
+            'Solid wood instantly transforms into an impossible floppy rubber noodle!',
+          ],
+          secret: 'Persistence of vision lags slightly between the fast moving tip and slower pivot end, tricking the visual cortex into curving straight lines.',
+        },
+        {
+          id: 116,
+          title: 'The Floating Doorway Arms',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Any standard doorway',
+          patter: 'Stepping clear cuts the gravity wires off your sleeves.',
+          summary: 'Press your arms inside a doorframe for 30 seconds, step free, and watch them lift straight skyward by themselves.',
+          steps: [
+            'Stand cleanly centered inside an open doorway with arms relaxed at your sides.',
+            'Press the backs of both wrists firmly outward against the wooden frame as hard as comfortably possible for a full 30 seconds.',
+            'Step swiftly one foot forward clear of the frame and let both arms go completely limp.',
+            'Gasp aloud as both arms magically glide smoothly straight up into the air like marionette strings!',
+          ],
+          secret: 'Sustained isometric strain temporarily tells your motor cortex to keep firing upward tension even after the physical resistance vanishes (Kohnstamm phenomenon).',
+        },
+        {
+          id: 117,
+          title: 'The Ghostly Afterimage',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Bright white sheet + bold dark drawing',
+          patter: 'Stare steadily—the wall remembers what your eyes saw.',
+          summary: 'Project a hovering ghostly silhouette straight onto a blank white wall using nothing except light.',
+          steps: [
+            'Hold a high-contrast black-and-white silhouette or smiley dot cleanly in strong light about arm’s length away.',
+            'Ask friends to stare unblinkingly at the center nose dot for 25–30 steady seconds.',
+            'Snap the card cleanly away and tell them to stare at a blank white wall while blinking twice.',
+            'A radiant glowing ghost image hovers effortlessly right across the plaster!',
+          ],
+          secret: 'Staring at one fixed image briefly fatigues the corresponding retina cone cells; looking at blank white briefly projects the vivid inverted opposite image.',
+        },
+        {
+          id: 118,
+          title: 'The Impossible Finger Lock',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Flat table surface',
+          patter: 'Three fingers obey—one single finger belongs to the table.',
+          summary: 'Fold your middle finger beneath your knuckles and watch every friend fail to lift their ring finger.',
+          steps: [
+            'Have everyone press their palm flat on the table, then tuck ONLY their middle finger underneath so its second knuckle rests firmly against the wood.',
+            'Ask them to casually lift their thumb (easy!), index finger (easy!), and pinky (easy!).',
+            'Now challenge them to lift their ring finger straight up off the table while keeping the middle knuckle planted.',
+            'Everyone laughs aloud discovering the ring finger stays magically glued straight down!',
+          ],
+          secret: 'Your middle and ring fingers share an interconnected tendon across the back of the hand; pinning the middle finger down physically locks the ring finger flat.',
+        },
+        {
+          id: 119,
+          title: 'The Reversing Arrow Glass',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Clear smooth round glass + water + arrow card',
+          patter: 'Water doesn’t just quench thirst—it reverses direction.',
+          summary: 'Slide a boldly drawn arrow behind a glass of water and watch it flip 180° instantly.',
+          steps: [
+            'Draw a crisp thick horizontal arrow pointing right across a white index card.',
+            'Set an empty clear smooth cylindrical glass on the table with the card standing upright ~6 inches behind it.',
+            'Slowly pour plain clear water upward past the arrow’s height.',
+            'Watch in stunned silence as the arrow magically flips cleanly around pointing left!',
+          ],
+          secret: 'A water-filled cylinder acts as a strong converging lens; beyond its focal point, refracted light rays cross over and completely flip left-to-right.',
+        },
+        {
+          id: 120,
+          title: 'The Vanishing Glass Quarter',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Coin + clear flat-bottom glass + water + saucer',
+          patter: 'One clear splash turns solid silver completely invisible.',
+          summary: 'Hide a coin beneath a clear glass, pour plain water in, and watch the coin completely disappear from view.',
+          steps: [
+            'Place one quarter flat on the table and set a clean clear flat-bottom glass right on top of it.',
+            'Show everyone clearly from the side angle that the coin sits plainly beneath the glass.',
+            'Pour plain water smoothly to the rim and drop a flat saucer neatly across the top.',
+            'Peeking from the side angle, the quarter has vanished cleanly into empty thin air!',
+          ],
+          secret: 'Total internal reflection bends side-angle light upward off the water-glass boundary instead of downward toward the coin underneath.',
+        },
+        {
+          id: 121,
+          title: 'The Impossible Three-Tear Strip',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Small rectangle of paper',
+          patter: 'Pull cleanly with both hands—try to tear both gaps at once.',
+          summary: 'Challenge friends to snap two tears apart simultaneously—physics breaks only one every single time.',
+          steps: [
+            'Cut or tear a narrow paper strip partway down from the top in two separate spots so three equal tabs hang together across the middle.',
+            'Dare anyone to grip the two outer tabs cleanly and rip off ALL THREE pieces in one sharp tug.',
+            'Watch everyone yank—only one side snaps loose while the center stays stubbornly attached!',
+            'Laugh warmly and note how not even perfect symmetry beats microscopic fibers!',
+          ],
+          secret: 'Tiny uneven fiber differences guarantee one side hits breaking stress first, instantaneously dumping all force out of the opposite tab.',
+        },
+        {
+          id: 122,
+          title: 'The Giant Möbius Strip',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Paper strip + clear tape + scissors',
+          patter: 'One half-twist bends geometry into pure wonder.',
+          summary: 'Cut a twisted paper loop clean down the center expecting two rings—watch one gigantic ring unfold instead.',
+          steps: [
+            'Cut a 1-inch strip of printer paper across its full length, give ONE end a single half-twist (180°), and tape the two ends neatly together.',
+            'Challenge friends to predict what happens if you slice straight down the dead middle all the way around.',
+            'Snip a tiny starter hole along the center line and cut smoothly straight ahead until back where you began.',
+            'Unfurl a single giant connected loop twice as big instead of two separate pieces!',
+          ],
+          secret: 'A Möbius strip possesses only one continuous side and one continuous edge—cutting down its center simply slices that single edge open twice as long.',
+        },
+        {
+          id: 123,
+          title: 'The Two-Loop Paper Square',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Two paper strips + tape + scissors',
+          patter: 'Circles become corners if you dare to slice through the cross.',
+          summary: 'Tape two plain paper rings together in a cross, cut down both centers, and magically unveil a giant square.',
+          steps: [
+            'Tape two untwisted paper strips into ordinary loops, then tape one ring perpendicular onto the outside of the other forming a neat plus sign (+).',
+            'Cut straight along the middle of the first ring completely around its circle (leaving the cross intersection cleanly bisected!).',
+            'Now cut straight down the middle of the second ring all the way around.',
+            'Shake loose the crisp paper halves—they pop dramatically open into ONE giant flat square frame!',
+          ],
+          secret: 'Bisecting two joined perpendicular rings leaves four clean right-angle corner joints linked directly end-to-end.',
+        },
+        {
+          id: 124,
+          title: 'The Levitating Halo Ring',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Inflated balloon + thin produce bag strip',
+          patter: 'Rub a spark of lightning and command thin plastic to fly.',
+          summary: 'Hover a gossamer plastic ring effortlessly above a balloon with zero strings anywhere.',
+          steps: [
+            'Cut a razor-thin circular ring (~1 inch tall) cleanly off the end of an ultra-thin grocery produce bag.',
+            'Rub both the inflated party balloon and the thin plastic ring briskly against wool or clean dry hair.',
+            'Toss the feather-light ring gently straight into the air above the balloon.',
+            'Lower the balloon underneath and steer the glowing hovering halo smoothly around the room!',
+          ],
+          secret: 'Both surfaces pick up identical static negative charge, powerfully repelling each other upward against gravity like floating magnets.',
+        },
+        {
+          id: 125,
+          title: 'The Pepper Force Field',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Shallow plate + water + black pepper + dish soap',
+          patter: 'One silent fingertip drives an entire galaxy to the edge.',
+          summary: 'Touch floating pepper flakes with zero effect—then dip one invisible drop of soap to blast them apart.',
+          steps: [
+            'Fill a wide white dish shallowly with plain tap water and dust finely ground black pepper lightly across the surface.',
+            'Dip one clean dry finger in the dead center—nothing moves at all.',
+            'Quietly touch a microscopic invisible speck of liquid dish soap onto your other fingertip behind your hand.',
+            'Touch the center of the water once—every single pepper flake shoots instantaneously out to the rim!',
+          ],
+          secret: 'Soap instantaneously shatters the water’s surface tension in the center; higher remaining surface tension around the outer rim violently snaps the flakes backward.',
+        },
+        {
+          id: 126,
+          title: 'The Skewer-Through-Balloon',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Inflated balloon + wooden skewer + drop of oil',
+          patter: 'Slide smoothly through the quiet poles—loud noise only lives at the equator.',
+          summary: 'Push a sharp wooden skewer cleanly straight through an inflated balloon from end to end without popping it.',
+          steps: [
+            'Inflate a classic latex balloon about three-quarters full (not stretched super tight) and knot it cleanly.',
+            'Rub one whisper-thin sheen of cooking oil onto a pointed wooden barbecue skewer.',
+            'Gently twist the tip steadily right through the thick dark rubber spot beside the knot, steer calmly inside, and twist straight out through the dark spot on top.',
+            'Hold the skewered balloon aloft triumphantly to gasps from the whole room!',
+          ],
+          secret: 'Latex polymer chains near the dark poles remain loosely stretched with far lower tension, calmly sealing right around the oiled wooden shaft.',
+        },
+        {
+          id: 127,
+          title: 'The Melting Hand Hypnosis',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Spinning spiral video or paper wheel',
+          patter: 'Stare quietly twenty seconds—watch solid skin drift like water.',
+          summary: 'Trigger the harmless "waterfall illusion" so the back of your own hand appears to swirl and breathe.',
+          steps: [
+            'Set a slow clockwise-spinning spiral pattern softly in view for a friend.',
+            'Ask them to stare steadily at the very center dot without glancing away for 20–25 quiet seconds.',
+            'Call "Now!" and tell them to immediately look down at the back of their resting hand.',
+            'Everyone bursts out laughing watching their skin gently stretch, ripple, and melt in reverse motion!',
+          ],
+          secret: 'Motion-sensitive neurons tuned to inward spin briefly fatigue; shifting to stationary texture lets opposite-direction neurons dominate for several playful seconds.',
+        },
+        {
+          id: 128,
+          title: 'The Quarter Through a Dime Hole',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Paper sheet + dime + quarter + scissors',
+          patter: 'Change the shape of the problem, never the size of the door.',
+          summary: 'Slip a wide quarter effortlessly through a tiny hole cut cleanly to match a small dime without ripping.',
+          steps: [
+            'Trace around a small dime onto a sheet of ordinary printer paper and neatly cut out the tiny circle.',
+            'Hand everyone a larger quarter and ask them to push it smoothly through without tearing the paper.',
+            'When they give up, fold the paper straight across the center of the dime hole so both sides meet.',
+            'Gently curl the outer corners lightly upward—the circular hole stretches flat into a wide straight slit that swallows the quarter effortlessly!',
+          ],
+          secret: 'A circle’s circumference (π×d) bends into a flat slit half that length (π×d ÷ 2 = ~1.57×d), opening cleanly wider than a quarter’s diameter!',
+        },
+        {
+          id: 129,
+          title: 'The Balanced Forks on a Glass',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: '2 identical metal forks + wooden toothpick + glass',
+          patter: 'One sliver of pine shoulders solid steel against the sky.',
+          summary: 'Lock two heavy dinner forks onto a single toothpick and balance the whole sculpture delicately on a glass rim.',
+          steps: [
+            'Interlock the tines of two matching metal forks tightly together facing inward like clasped hands.',
+            'Slide a sturdy wooden toothpick halfway through the snug gap between the middle fork tines.',
+            'Rest the toothpick smoothly across the very rim of a steady drinking glass, gently sliding left/right until it locks balanced.',
+            'Slowly release both hands—both heavy steel forks hang impossibly suspended in mid-air!',
+          ],
+          secret: 'The heavy backward-curved handles shift the combined center of gravity slightly below and directly beneath the glass rim support point, locking rock-steady.',
+        },
+        {
+          id: 130,
+          title: 'The Floating Ping-Pong Jet',
+          category: 'Optical & Parlour',
+          difficulty: 'Beginner',
+          props: 'Hair dryer + lightweight ping-pong ball',
+          patter: 'Lean the breeze sideways—the ball refuses to fall off its invisible rails.',
+          summary: 'Tilt a roaring stream of air sideways to a steep 45° angle while a ping-pong ball floats stubbornly inside it.',
+          steps: [
+            'Switch an ordinary hair dryer onto cool/medium high pointing straight vertically upward.',
+            'Gently release a featherweight ping-pong ball straight into the middle of the rising column of air.',
+            'Slowly tilt the nozzle sideways up to a startling 40–45° angle.',
+            'Watch guests gasp as the spinning white ball refuses to drop sideways onto the floor!',
+          ],
+          secret: 'The fast airstream curves around the sphere (Coandă & Bernoulli effects), generating crisp low-pressure lift pulling the ball right back into the jet centerline.',
+        },
       ];
 
       /**
-       * Filters the 30-trick vault by category and optional case-insensitive search query.
+       * Filters the trick vault by category (or 'Beginner' easy-only view) and
+       * optional case-insensitive search query (matches title, category, props,
+       * summary, or #number).
        */
-      function filterTricks(list, category = 'All', query = '') {
+      function filterTricks(list, category = 'All', query = '', difficulty = 'All') {
         const needle = String(query || '').trim().toLowerCase();
+        const numQuery = needle.startsWith('#') ? needle.slice(1) : needle;
         return list.filter((trick) => {
-          const matchesCat = category === 'All' || trick.category === category;
+          const matchesCat =
+            category === 'All' ||
+            (category === 'Beginner'
+              ? trick.difficulty === 'Beginner'
+              : trick.category === category);
           if (!matchesCat) return false;
+          const matchesDiff =
+            difficulty === 'All' || trick.difficulty === difficulty;
+          if (!matchesDiff) return false;
           if (!needle) return true;
+          if (numQuery && /^\d+$/.test(numQuery) && String(trick.id) === numQuery) {
+            return true;
+          }
           const haystack = [
+            `#${trick.id}`,
             trick.title,
             trick.category,
             trick.difficulty,
@@ -3472,14 +5122,19 @@
       renderSymbolChart();
 
       /* =====================================================================
-         8. THE GRAND VAULT — 30 MORE MAGIC TRICKS (Filter, Search, Modal, Progress)
+         8. THE GRAND VAULT — 130 MAGIC TRICKS (Filter, Search, Paginate, Modal, Progress)
          ===================================================================== */
       const VAULT_STORAGE_KEY = 'parlour_learned_tricks_v1';
+      const VAULT_PAGE_SIZE = 24;
       const vaultGrid = document.getElementById('vault-grid');
       const vaultSearch = document.getElementById('vault-search');
       const vaultFilters = document.getElementById('vault-filters');
       const vaultProgress = document.getElementById('vault-progress');
       const vaultRandomBtn = document.getElementById('vault-random-btn');
+      const vaultPagination = document.getElementById('vault-pagination');
+      const vaultShowing = document.getElementById('vault-showing');
+      const vaultMoreBtn = document.getElementById('vault-more-btn');
+      const vaultAllBtn = document.getElementById('vault-all-btn');
 
       const vaultDialog = document.getElementById('vault-dialog');
       const dialogKicker = document.getElementById('dialog-kicker');
@@ -3495,7 +5150,22 @@
 
       let activeVaultCategory = 'All';
       let activeVaultQuery = '';
+      let visibleVaultCount = VAULT_PAGE_SIZE;
       let activeDialogTrickId = null;
+
+      function updateFilterButtonCounts() {
+        vaultFilters.querySelectorAll('.filter-btn').forEach((btn) => {
+          const cat = btn.getAttribute('data-category');
+          const count = filterTricks(MORE_TRICKS, cat, '').length;
+          const label =
+            cat === 'All'
+              ? 'All'
+              : cat === 'Beginner'
+                ? 'Easy Only'
+                : cat;
+          btn.textContent = `${label} (${count})`;
+        });
+      }
 
       function loadLearnedIds() {
         try {
@@ -3537,7 +5207,13 @@
         dialogSteps.innerHTML = '';
         trick.steps.forEach((step, idx) => {
           const li = document.createElement('li');
-          li.innerHTML = `<span class="dialog-step-num tabular-nums">${idx + 1}.</span><span>${step}</span>`;
+          const num = document.createElement('span');
+          num.className = 'dialog-step-num tabular-nums';
+          num.textContent = `${idx + 1}.`;
+          const text = document.createElement('span');
+          text.textContent = step;
+          li.appendChild(num);
+          li.appendChild(text);
           dialogSteps.appendChild(li);
         });
 
@@ -3572,10 +5248,12 @@
           empty.className = 'vault-empty';
           empty.textContent = 'No tricks match that search yet. Try clearing your filter or searching another prop.';
           vaultGrid.appendChild(empty);
+          vaultPagination.hidden = true;
           return;
         }
 
-        filtered.forEach((trick) => {
+        const shown = filtered.slice(0, visibleVaultCount);
+        shown.forEach((trick) => {
           const isLearned = learnedTrickIds.has(trick.id);
           const card = document.createElement('button');
           card.type = 'button';
@@ -3583,26 +5261,67 @@
           card.setAttribute('data-trick-id', String(trick.id));
           card.setAttribute('aria-label', `Open ${trick.title} (${trick.category}, ${trick.difficulty})`);
 
-          card.innerHTML = `
-            <div class="trick-card-meta">
-              <span class="trick-card-cat">${trick.category} · ${trick.difficulty}</span>
-              <span class="trick-card-learned">${isLearned ? 'Learned ✓' : `#${trick.id}`}</span>
-            </div>
-            <h3 class="trick-card-title">${trick.title}</h3>
-            <p class="trick-card-summary">${trick.summary}</p>
-            <div class="trick-card-footer">
-              <span>${trick.props.split('+')[0].trim()}</span>
-              <span class="trick-card-action">Read Trick →</span>
-            </div>
-          `;
+          const meta = document.createElement('div');
+          meta.className = 'trick-card-meta';
+          const catSpan = document.createElement('span');
+          catSpan.className = 'trick-card-cat';
+          catSpan.textContent = `${trick.category} · ${trick.difficulty}`;
+          const learnedSpan = document.createElement('span');
+          learnedSpan.className = 'trick-card-learned';
+          learnedSpan.textContent = isLearned ? 'Learned ✓' : `#${trick.id}`;
+          meta.appendChild(catSpan);
+          meta.appendChild(learnedSpan);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'trick-card-title';
+          titleEl.textContent = trick.title;
+
+          const summaryEl = document.createElement('p');
+          summaryEl.className = 'trick-card-summary';
+          summaryEl.textContent = trick.summary;
+
+          const footer = document.createElement('div');
+          footer.className = 'trick-card-footer';
+          const propSpan = document.createElement('span');
+          propSpan.textContent = trick.props.split('+')[0].trim();
+          const actionSpan = document.createElement('span');
+          actionSpan.className = 'trick-card-action';
+          actionSpan.textContent = 'Read Trick →';
+          footer.appendChild(propSpan);
+          footer.appendChild(actionSpan);
+
+          card.appendChild(meta);
+          card.appendChild(titleEl);
+          card.appendChild(summaryEl);
+          card.appendChild(footer);
           card.addEventListener('click', () => openVaultDialog(trick));
           vaultGrid.appendChild(card);
         });
+
+        const remaining = filtered.length - shown.length;
+        if (filtered.length > VAULT_PAGE_SIZE && remaining > 0) {
+          vaultPagination.hidden = false;
+          vaultShowing.innerHTML = `Showing <strong>${shown.length}</strong> of ${filtered.length} tricks`;
+          const nextBatch = Math.min(VAULT_PAGE_SIZE, remaining);
+          vaultMoreBtn.textContent = `Show ${nextBatch} More`;
+          vaultAllBtn.textContent = `Show All (${filtered.length})`;
+        } else if (filtered.length > VAULT_PAGE_SIZE) {
+          vaultPagination.hidden = false;
+          vaultShowing.innerHTML = `Showing all <strong>${filtered.length}</strong> tricks`;
+          vaultMoreBtn.hidden = true;
+          vaultAllBtn.hidden = true;
+          return;
+        } else {
+          vaultPagination.hidden = true;
+        }
+        vaultMoreBtn.hidden = false;
+        vaultAllBtn.hidden = false;
       }
 
       vaultFilters.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeVaultCategory = btn.getAttribute('data-category');
+          visibleVaultCount = VAULT_PAGE_SIZE;
           vaultFilters.querySelectorAll('.filter-btn').forEach((b) => {
             b.setAttribute('aria-pressed', String(b === btn));
           });
@@ -3613,11 +5332,27 @@
 
       vaultSearch.addEventListener('input', () => {
         activeVaultQuery = vaultSearch.value;
+        visibleVaultCount = VAULT_PAGE_SIZE;
+        renderVaultGrid();
+      });
+
+      vaultMoreBtn.addEventListener('click', () => {
+        visibleVaultCount += VAULT_PAGE_SIZE;
+        audio.playTick(500);
+        renderVaultGrid();
+      });
+
+      vaultAllBtn.addEventListener('click', () => {
+        const filtered = filterTricks(MORE_TRICKS, activeVaultCategory, activeVaultQuery);
+        visibleVaultCount = filtered.length;
+        audio.playTick(540);
         renderVaultGrid();
       });
 
       vaultRandomBtn.addEventListener('click', () => {
-        const pick = MORE_TRICKS[Math.floor(Math.random() * MORE_TRICKS.length)];
+        const pool = filterTricks(MORE_TRICKS, activeVaultCategory, activeVaultQuery);
+        const source = pool.length > 0 ? pool : MORE_TRICKS;
+        const pick = source[Math.floor(Math.random() * source.length)];
         openVaultDialog(pick);
         sparkFX.burst(vaultRandomBtn);
       });
@@ -3654,6 +5389,7 @@
         if (event.target === vaultDialog) closeVaultDialog();
       });
 
+      updateFilterButtonCounts();
       updateVaultProgress();
       renderVaultGrid();
     </script>
